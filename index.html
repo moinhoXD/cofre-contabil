@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cofre Contábil</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceae7;--sf:#f9f8f6;--sb:#ffffff;--sbt:#58554e;--spl:#2b2a28;--sbl:#c9c5bd;--sbh:rgba(0,0,0,.06);--sbc:rgba(0,0,0,.07);--sbc2:rgba(0,0,0,.14);--sbk:#262523;--sbr:1px solid #e3e0d9;--tx:#262523;--mu:#74716b;--ln:#dad7d1;--ac:#c4613d;--on:#fff;--in:#3f8a5c;--out:#b23a2c;--wr:#c4871f;--r:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1c;--sf:#2a2927;--sb:#161614;--sbt:#a8a6a0;--spl:#161614;--sbl:#4a4945;--sbh:#ffffff12;--sbc:#ffffff14;--sbc2:#ffffff2a;--sbk:#fff;--sbr:0 solid transparent;--tx:#ecebe7;--mu:#9b988f;--ln:#3b3935;--ac:#da7a55;--on:#1f1e1c;--in:#6fbf8a;--out:#ef8c7c;--wr:#e3ab4d}}
+:root[data-theme="dark"]{--bg:#1f1e1c;--sf:#2a2927;--sb:#161614;--sbt:#a8a6a0;--spl:#161614;--sbl:#4a4945;--sbh:#ffffff12;--sbc:#ffffff14;--sbc2:#ffffff2a;--sbk:#fff;--sbr:0 solid transparent;--tx:#ecebe7;--mu:#9b988f;--ln:#3b3935;--ac:#da7a55;--on:#1f1e1c;--in:#6fbf8a;--out:#ef8c7c;--wr:#e3ab4d}
+input{accent-color:var(--ac)}.ck{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#app{display:flex;min-height:100vh}
+aside{width:272px;background:var(--sb);border-right:var(--sbr);color:var(--sbt);padding:16px 10px;flex:none;overflow:auto;max-height:100vh;position:sticky;top:0;transition:width .45s cubic-bezier(.22,1,.36,1),padding .45s cubic-bezier(.22,1,.36,1),opacity .35s;scrollbar-width:none!important}
+aside::-webkit-scrollbar{display:none!important}
+aside h1{font-size:17px;margin:0 8px 2px;color:var(--sbk);font-weight:700}
+aside small{display:block;margin:0 8px 14px;color:var(--sbt);opacity:.7}
+.btn{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:var(--r);padding:7px 11px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--ac)}.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on)}
+aside .btn{width:calc(100% - 16px);margin:0 8px 12px;background:transparent;color:var(--sbk);border-color:var(--sbl)}
+.n{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:var(--r);cursor:pointer;color:var(--sbt);user-select:none;transition:background-color .22s cubic-bezier(.16,1,.3,1),color .22s cubic-bezier(.16,1,.3,1)}
+.n:hover{background:var(--sbh)}.n.on{background:var(--ac);color:var(--on)}
+.n .c{margin-left:auto;font-size:11px;opacity:.7}
+.ind1{margin-left:14px}.ind2{margin-left:28px}
+main{flex:1;min-width:0;padding:20px 24px;overflow-x:hidden}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.top h2{margin:0;font-size:20px;flex:1 1 200px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px}
+.k span{color:var(--mu);font-size:12px}.k b{display:block;font-size:21px;margin-top:2px}
+.pos{color:var(--in)}.neg{color:var(--out)}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:16px}
+.pn h3{margin:0 0 10px;font-size:14px}
+.ch{display:flex;align-items:flex-end;gap:10px;height:150px;overflow-x:auto;padding-bottom:2px}
+.cb{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cb div.bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.cb i{display:block;width:12px;border-radius:2px 2px 0 0;min-height:2px}
+.cb em{font-style:normal;font-size:11px;color:var(--mu);margin-top:4px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,select{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:7px 9px}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mu);font-weight:500;font-size:12px}td.r,th.r{text-align:right}
+tr:last-child td{border-bottom:0}
+table.rz{table-layout:fixed;min-width:0}
+.rz td{overflow:hidden;text-overflow:ellipsis}
+.rz td:nth-child(5),.rz td:nth-child(6){overflow:visible;text-overflow:clip}
+.rz td:nth-child(6),.rz th:nth-child(6){padding-left:8px;padding-right:8px;text-align:center}
+.rz td:nth-child(1),.rz th:nth-child(1){padding-left:8px;padding-right:8px;text-align:center}
+.rz th{position:relative;overflow:hidden}
+.rz td select{width:calc(100% - 22px);max-width:calc(100% - 22px)!important;box-sizing:border-box}
+.rzh{position:absolute;right:0;top:0;bottom:0;width:7px;cursor:col-resize;border-right:1px solid var(--ln)}
+.rzh:hover{border-right:2px solid var(--ac)}
+.tg{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--ln)}
+.bk-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none!important}
+.bk-nav::-webkit-scrollbar{display:none!important}
+.bk-pill{display:inline-flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--ln);color:var(--tx);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:12.5px;font-weight:500;white-space:nowrap;transition:all .18s ease;user-select:none}
+.bk-pill:hover{border-color:var(--ac);background:var(--bg)}
+.bk-pill.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.bk-cnt{display:inline-block;padding:1px 6px;border-radius:10px;font-size:11px;background:rgba(0,0,0,.08);font-weight:600}
+.bk-pill.on .bk-cnt{background:rgba(255,255,255,.25);color:var(--on)}
+.bk-unk{border-style:dashed}
+.bk-tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;background:var(--bg);border:1px solid var(--ln);color:var(--mu);margin-right:6px}
+.al{border-left:3px solid var(--wr);background:var(--sf);padding:9px 12px;margin-bottom:8px;border-radius:0 var(--r) var(--r) 0;border-top:1px solid var(--ln);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.row label{min-width:120px;color:var(--mu)}
+.ex{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--ln);cursor:pointer}.ex:hover{background:var(--bg)}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:var(--r);display:none;z-index:9;max-width:90vw}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.08;filter:blur(2px);transition:opacity .6s}
+#app{position:relative;z-index:1}.noanim #bg{display:none}
+.sbtn{background:var(--sbc);border:0;color:var(--sbk);border-radius:6px;width:30px;height:28px;font-size:16px;cursor:pointer}.sbtn:hover{background:var(--sbc2)}
+@keyframes slin{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+aside.opening>*{animation:slin .6s cubic-bezier(.22,1,.36,1) both}
+@media(min-width:761px){#app.sc aside{width:0;padding-left:0;padding-right:0;opacity:0;pointer-events:none;overflow:hidden}}
+@media(max-width:760px){#mbd{display:none}}
+#wv{position:relative;margin:-16px -10px 10px;height:48px}#wave{display:block;width:100%;height:100%}
+.sw{position:relative;display:inline-block;width:58px;height:32px;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;user-select:none}
+.sw input{opacity:0;width:0;height:0;position:absolute;margin:0}
+.sw-t{position:absolute;inset:0;background:#ef4444;border-radius:999px;transition:background-color .25s ease;display:flex;align-items:center;justify-content:space-between;padding:0 9px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.sw input:checked + .sw-t{background:#22c55e}
+.sw-i{font-size:13px;font-weight:900;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none;transition:opacity .2s ease;font-family:system-ui,sans-serif}
+.sw-on{opacity:0}
+.sw-off{opacity:1}
+.sw input:checked + .sw-t .sw-on{opacity:1}
+.sw input:checked + .sw-t .sw-off{opacity:0}
+.sw-k{position:absolute;top:3px;left:3px;width:26px;height:26px;background:#fff;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.15);transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.sw input:checked + .sw-t .sw-k{transform:translateX(26px)}
+.gb{font-size:15px;padding:3px 8px;line-height:1.2}
+body.hasf #bg{opacity:.03}
+.tabs{display:flex;align-items:flex-end;gap:6px;margin-bottom:18px;overflow-x:auto;padding:4px 0 0;margin-top:-2px;border-bottom:2px solid var(--ln);position:relative;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.tabs::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.tabs button{background:var(--sf);border:1px solid var(--ln);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 18px;color:var(--mu);cursor:pointer;white-space:nowrap;font:inherit;position:relative;margin-bottom:-2px;z-index:2;transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+.tabs button:hover{color:var(--tx);background:var(--bg)}
+.tabs button.on{color:var(--tx);font-weight:700;background:transparent!important;border-color:transparent!important;z-index:4}
+.tab-indicator{position:absolute;bottom:-2px;height:calc(100% - 2px);background:var(--bg);border:2px solid var(--ac);border-bottom:2px solid var(--bg);border-radius:8px 8px 0 0;transition:transform .32s cubic-bezier(.16,1,.3,1),width .32s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:3;box-sizing:border-box}
+
+/* Animações suaves para Abas (Parallax Horizontal Suave) */
+@keyframes tabSlideLeft{0%{opacity:0;transform:translate3d(45px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes tabSlideRight{0%{opacity:0;transform:translate3d(-45px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+.tab-slide-left{animation:tabSlideLeft .4s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+.tab-slide-right{animation:tabSlideRight .4s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+
+/* Animações suaves para Troca de Empresas (Mobile Vertical Suave) */
+@keyframes compSlideUp{0%{opacity:0;transform:translate3d(0,50px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes compSlideDown{0%{opacity:0;transform:translate3d(0,-50px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+.comp-slide-up{animation:compSlideUp .42s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+.comp-slide-down{animation:compSlideDown .42s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+#sbh{display:none}#bd{display:none}.eb{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:2px}
+.md{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.md .pn{max-width:420px;width:100%;margin:0}
+.dd{position:relative}.dd summary{list-style:none;cursor:pointer}.dd summary::-webkit-details-marker{display:none}
+.ddm{position:absolute;z-index:3;top:100%;left:0;margin-top:4px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:4px;min-width:150px;box-shadow:0 6px 18px #0003}
+.ddm button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;color:var(--tx);font:inherit;cursor:pointer;border-radius:4px}.ddm button:hover{background:var(--bg)}
+.noanim *,.noanim *::before,.noanim *::after{transition:none!important;animation:none!important}
+
+/* ── Splash ─────────────────────────────────────────────────── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--spl);
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#splash-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+#lock-wrap{
+  width:80px;height:96px;position:relative;
+  color:var(--ac);
+}
+#lock-svg{width:100%;height:100%}
+/* Brilho atrás do cadeado */
+#lock-wrap::after{
+  content:'';position:absolute;inset:-20px;
+  background:radial-gradient(circle,rgba(196,97,61,.25) 0%,transparent 70%);
+  border-radius:50%;
+  animation:lockGlow 1.8s ease-in-out infinite;
+}
+@keyframes lockGlow{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+
+/* Arco: surge de baixo e vai subindo para abrir */
+#lock-shackle{transform-origin:40px 44px;}
+@keyframes shackleUp{
+  0%   {transform:translateY(0) rotate(0deg);opacity:1}
+  40%  {transform:translateY(-4px) rotate(0deg);opacity:1}
+  70%  {transform:translateY(-18px) rotate(-22deg);opacity:1}
+  85%  {transform:translateY(-22px) rotate(-28deg);opacity:.9}
+  100% {transform:translateY(-28px) rotate(-32deg);opacity:0}
+}
+#lock-svg.animate #lock-shackle{animation:shackleUp 1.1s cubic-bezier(.22,1,.36,1) forwards}
+
+/* Corpo: pulsa levemente quando o arco abre */
+@keyframes bodyPop{
+  0%,60%{transform:scale(1)}
+  80%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+#lock-svg.animate #lock-body{animation:bodyPop 1.1s cubic-bezier(.22,1,.36,1) forwards}
+#lock-svg.animate circle, #lock-svg.animate rect:last-child{animation:bodyPop 1.1s cubic-bezier(.22,1,.36,1) forwards}
+
+/* Label */
+#splash-label{
+  margin:0;color:#fff;font-size:17px;font-weight:700;
+  font-family:"Public Sans",system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.85;
+}
+/* Pontos de carregamento */
+#splash-dots{display:flex;gap:8px}
+#splash-dots span{
+  width:7px;height:7px;border-radius:50%;background:var(--ac);
+  opacity:.3;
+  animation:dotPulse 1.4s ease-in-out infinite;
+}
+#splash-dots span:nth-child(2){animation-delay:.22s}
+#splash-dots span:nth-child(3){animation-delay:.44s}
+@keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.9)}50%{opacity:1;transform:scale(1.25)}}
+
+/* Abertura em janela própria (?w=1): sem splash interno; a tela "liga" como uma TV quando a janela abre */
+html.ext #splash{display:none}
+html.ext #app-wrap{opacity:1;transition:none}
+#tv{position:fixed;inset:0;z-index:10000;pointer-events:none}
+#tv i{position:absolute;left:0;right:0;background:#000}
+#tv .tvt{top:0;height:50.3%}#tv .tvb{bottom:0;height:50.3%}
+#tv .tvl{top:calc(50% - 1px);height:2px;background:#fff;box-shadow:0 0 18px 3px var(--ac);opacity:0;transform:scaleX(0)}
+#tv.go .tvl{animation:tvLine .95s ease forwards}
+#tv.go .tvt,#tv.go .tvb{animation:tvOpen .6s .5s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes tvLine{0%{opacity:1;transform:scaleX(0)}50%{opacity:1;transform:scaleX(1)}85%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes tvOpen{to{height:0}}
+/* App wrapper: aparece em fade-in depois */
+#app-wrap{opacity:0;transition:opacity .65s ease}
+#app-wrap.visible{opacity:1}
+.q{display:inline-flex;width:16px;height:16px;border-radius:50%;border:1px solid var(--mu);color:var(--mu);font-size:11px;align-items:center;justify-content:center;cursor:help}.sh{cursor:pointer;user-select:none;white-space:nowrap}.sh:hover{color:var(--tx)}
+#mb{display:none}
+@media(max-width:760px){#app{display:block}aside{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;width:84%;max-height:none}aside.open{transform:none;box-shadow:4px 0 24px #0006}#bd{display:block;position:fixed;inset:0;background:#0007;z-index:4;opacity:0;pointer-events:none;transition:opacity .5s ease}aside.open+#bd{opacity:1;pointer-events:auto}#sbh{display:flex;position:fixed;left:84%;top:50%;transform:translateY(-50%);width:28px;height:60px;align-items:center;justify-content:center;border:0;border-radius:0 10px 10px 0;background:var(--sb);color:var(--sbk);font-size:20px;cursor:pointer;z-index:6;opacity:0;pointer-events:none;transition:opacity .5s ease}aside.open~#sbh{opacity:1;pointer-events:auto}#mb{display:inline-block}main{padding:14px}}
+
+/* ── conciliação, confirmações, salvamento, fechar app ── */
+.btn.dg{background:var(--out);border-color:var(--out);color:#fff}.btn.dg:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cc{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:700;border:1.5px solid currentColor;line-height:1;cursor:help}
+.cc-ok{color:var(--in)}.cc-part{color:var(--wr)}.cc-none{color:var(--mu);opacity:.55;border-style:dashed}
+tr.rk-ok td:first-child{box-shadow:inset 3px 0 0 var(--in)}tr.rk-part td:first-child{box-shadow:inset 3px 0 0 var(--wr)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin:0 0 8px}
+.lg .cc{width:16px;height:16px;font-size:10px;margin-right:5px;cursor:default;vertical-align:-3px}
+.xb{border:0;background:none;color:var(--mu);cursor:pointer;font-size:13px;line-height:1;padding:3px 6px;border-radius:4px;margin-left:2px}.xb:hover{color:var(--out);background:var(--bg)}
+#sv{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--sf);color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:8;display:flex;align-items:center;gap:7px}
+#sv.on{opacity:1;transform:none}#sv.ok{color:var(--in)}#sv.er{color:var(--out);border-color:var(--out);pointer-events:auto}#sv u{cursor:pointer}
+#sv .sp{width:10px;height:10px;border:2px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#qlock{display:block;width:74px;height:88px;margin:22px auto 8px;color:var(--ac);overflow:visible}
+#qlock .sh-g{transform-box:fill-box;transform-origin:0% 100%;transform:translateY(-15px) rotate(-20deg)}
+#qlock .bd{transform-box:fill-box;transform-origin:center}
+#qd.closing #qlock .sh-g{animation:qClose .75s cubic-bezier(.5,0,.25,1) forwards}
+#qd.closing #qlock .bd{animation:qPop .4s .62s ease both}
+#qd.closing #qlock{animation:qGlow .5s .65s ease both}
+/* Fechar: 1) cadeado se tranca  2) tudo escurece  3) a tela fecha (cortinas + linha) */
+#qd .pn{transition:opacity .3s ease,transform .3s ease}
+#qd.qa{background:rgba(0,0,0,.8);transition:background .6s ease}
+#qd.qa .pn{opacity:0;transform:scale(.96)}
+#qct,#qcb{position:absolute;left:0;right:0;height:0;background:#000;pointer-events:none}
+#qct{top:0}#qcb{bottom:0}
+#qln{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#fff;box-shadow:0 0 18px 3px var(--ac);opacity:0;pointer-events:none}
+#qd.qb #qct,#qd.qb #qcb{animation:qCur .55s cubic-bezier(.65,0,.35,1) forwards}
+#qd.qb #qln{animation:qLine .85s ease forwards}
+#qd.qc{background:#000;transition:none}
+@keyframes qCur{to{height:50.3%}}
+@keyframes qLine{0%,58%{opacity:0;transform:scaleX(1)}66%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(0)}}
+@keyframes qClose{0%{transform:translateY(-15px) rotate(-20deg)}55%{transform:translateY(-15px) rotate(0)}78%{transform:translateY(3px) rotate(0)}100%{transform:translateY(0) rotate(0)}}
+@keyframes qPop{0%{transform:scale(1)}50%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes qGlow{0%{filter:none}50%{filter:drop-shadow(0 0 14px var(--ac))}100%{filter:drop-shadow(0 0 4px var(--ac))}}
+.wn{color:var(--wr);font-weight:700;border:1.5px solid var(--wr);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none;cursor:help}
+.cd{position:relative;display:inline-block}
+.cd-b{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:190px;padding:8px 10px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
+.cd-m{display:none;position:absolute;z-index:15;top:calc(100% + 4px);left:0;min-width:340px;max-height:330px;overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:4px}
+.cd-m.open{display:block}
+.cd-i{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}.cd-i:hover{background:var(--bg)}
+.cd-n{flex:1}.cd-a{width:92px;padding:4px 6px;font-size:12px}
+/* Switch OFX / PDF + indicador de segundo plano */
+.srcsw{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--mu)}
+.srcsw .seg{display:inline-flex;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:2px}
+.srcsw .seg button{border:0;background:transparent;color:var(--mu);padding:5px 14px;border-radius:18px;font-weight:700;font-size:12px;cursor:pointer;transition:background .25s,color .25s}
+.srcsw .seg button:hover{color:var(--tx)}
+.srcsw .seg button.on{background:var(--ac);color:var(--on)}
+.srcsw.busy .seg{opacity:.65;pointer-events:none}
+.bgchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;border:1px solid var(--ln);background:var(--sf);font-size:11.5px;white-space:nowrap}
+.bgchip::before{content:'';width:10px;height:10px;border:2px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:ssp .8s linear infinite}
+@keyframes ssp{to{transform:rotate(360deg)}}
+.ar2{display:inline-block;min-width:16px;text-align:center;padding:2px 4px;margin:-2px 0 -2px -4px;border-radius:4px;cursor:pointer}
+.ar2:hover{background:var(--sbc2)}
+</style>
+</head>
+<body>
+
+<!-- ── Splash Screen ─────────────────────────────────────────── -->
+<div id="splash">
+  <div id="splash-inner">
+    <div id="lock-wrap">
+      <!-- Cadeado SVG animado -->
+      <svg id="lock-svg" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Arco do cadeado (parte que abre) -->
+        <g id="lock-shackle">
+          <path id="shackle-path"
+            d="M20 44 L20 26 Q20 8 40 8 Q60 8 60 26 L60 44"
+            stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Corpo do cadeado -->
+        <rect id="lock-body" x="8" y="42" width="64" height="46" rx="10" fill="currentColor"/>
+        <!-- Buraco da fechadura -->
+        <circle cx="40" cy="62" r="8" fill="var(--sb-splash,#1f1e1c)"/>
+        <rect x="36.5" y="62" width="7" height="11" rx="3.5" fill="var(--sb-splash,#1f1e1c)"/>
+      </svg>
+    </div>
+    <p id="splash-label">Cofre Contábil</p>
+    <div id="splash-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- ── App ───────────────────────────────────────────────────── -->
+<div id="app-wrap">
+<canvas id="bg"></canvas><div id="app"><aside id="sb"><div id="wv"><canvas id="wave"></canvas></div><div id="sbc"></div></aside><div id="bd" onclick="closeSb()"></div><button id="sbh" onclick="closeSb()" aria-label="Fechar menu" title="Fechar menu">«</button><main id="mn"></main></div>
+<div id="toast"></div><div id="sv" role="status" aria-live="polite"></div>
+</div>
+<script>
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=v=>BRL.format(v);
+const COLL=new Intl.Collator('pt-BR'),COLLN=new Intl.Collator(undefined,{numeric:true});   // comparadores criados uma vez só
+const ESCM={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>ESCM[c]);
+
+// Largura das colunas da tabela de Lançamentos (arrastável, como no Excel)
+const CW0=[44,110,540,210,130,76],MINW=[40,80,120,100,90,64];
+let CW=CW0.slice();
+try{const a=JSON.parse(localStorage.getItem('cc_cw2'));if(Array.isArray(a)&&a.length==CW0.length)CW=a.map((n,i)=>Math.max(MINW[i],+n||CW0[i]))}catch(e){}
+const saveCW=()=>{try{localStorage.setItem('cc_cw2',JSON.stringify(CW))}catch(e){}};
+const rzh=i=>`<i class="rzh" title="Arraste para ajustar a largura (duplo clique restaura)" onmousedown="rzStart(event,${i})" onclick="event.stopPropagation()" ondblclick="rzReset(${i},event)"></i>`;
+function rzStart(e,i){
+  e.preventDefault();e.stopPropagation();
+  const tb=e.target.closest('table'),cols=tb.querySelectorAll('col'),x0=e.clientX,w0=CW[i];
+  document.body.style.cursor='col-resize';document.body.style.userSelect='none';
+  const mv=ev=>{CW[i]=Math.max(MINW[i],Math.round(w0+ev.clientX-x0));cols[i].style.width=CW[i]+'px';tb.style.width=CW.reduce((a,b)=>a+b,0)+'px'};
+  const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.body.style.cursor='';document.body.style.userSelect='';saveCW()};
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+}
+function rzReset(i,e){e.stopPropagation();CW[i]=CW0[i];saveCW();render()}
+let root='';
+let folders=[];
+let tx=[],files=[],sfiles=[],demo=false,sig='',SRC='ofx',SRCBUSY=false,BG={busy:false,left:0,total:0,pdf_missing:false};
+
+const S={f:null,y:null,m:null,ep:[],pg:0,ps:50,oc:{},so:{k:'d',dir:-1},sq:'',pf:null,pt:null,tab:'resumo',q:'',tp:'all',cat:'all',bk:'all',open:{}};
+let FMs=null,FM=null;
+const fo=id=>{if(FMs!==folders){FMs=folders;FM=new Map();for(const f of folders)if(!FM.has(f.id))FM.set(f.id,f)}
+  return FM.get(id)??(id!=null&&typeof id!=='string'?folders.find(f=>f.id==id):undefined)};
+// Índice por empresa: evita varrer TODOS os lançamentos/arquivos para cada empresa (menu, avisos, bancos...). Refeito só quando os dados mudam.
+let IXa=null,IXb=null,IXm=null,IXper=null;
+function ix(){
+  if(IXm&&IXa===tx&&IXb===sfiles)return IXm;
+  const m=new Map(),g=id=>{let o=m.get(id);if(!o){o={f:[],t:[]};m.set(id,o)}return o},per=new Set();
+  sfiles.forEach(x=>{g(x.f).f.push(x);per.add(x.y*12+x.m)});tx.forEach(t=>{g(t.f).t.push(t);per.add(t.y*12+t.m)});
+  IXa=tx;IXb=sfiles;IXm=m;IXper=per;return m}
+const stx=()=>S.f?(ix().get(S.f)||{t:[]}).t:tx;   // lançamentos da empresa selecionada (ou todos)
+const inP=o=>(S.pf==null||o.y*12+o.m>=S.pf)&&(S.pt==null||o.y*12+o.m<=S.pt);
+const inCP=o=>(!S.f||o.f==S.f)&&(!S.y||o.y==S.y)&&(S.m==null||o.m==S.m)&&inP(o);
+
+function bankOf(o){
+  if(!o)return 'Banco desconhecido';
+  const f=fo(o.f);
+  if(!f)return o.bank||'Banco desconhecido';
+  if(f.file_banks&&(f.file_banks[o.path]||f.file_banks[o.file||o.nm])){
+    return f.file_banks[o.path]||f.file_banks[o.file||o.nm];
+  }
+  const raw=o.bank||'Banco desconhecido';
+  if(f.banks&&f.banks[raw]&&f.banks[raw].name){
+    return f.banks[raw].name;
+  }
+  return raw;
+}
+function isLocatedFile(f,x){
+  if(!f||!x)return false;
+  if(f.file_banks&&(f.file_banks[x.path]||f.file_banks[x.nm]))return true;
+  if(x.bank&&x.bank!=='Banco desconhecido'&&x.bank!=='Outros')return true;
+  return false;
+}
+async function revealFile(p){
+  if(!p)return;
+  const r=await post('/api/reveal',{path:p});
+  if(r&&r.error)toast(r.error);
+}
+function setFileBank(fId,filePath,bankName){
+  const f=fo(fId);if(!f)return;
+  if(bankName==='__custom'){
+    const custom=prompt('Digite o nome do banco:');
+    if(!custom||!custom.trim())return render();
+    bankName=custom.trim();
+  }
+  f.file_banks=f.file_banks||{};
+  f.file_banks[filePath]=bankName;
+  f.banks=f.banks||{};
+  if(bankName&&!f.banks[bankName]){
+    f.banks[bankName]={cod:''};
+  }
+  save();
+  render();
+}
+function bankAccOf(f,bkName){
+  if(!f)return{};
+  if(f.banks&&f.banks[bkName]&&f.banks[bkName].cod)return f.banks[bkName];
+  if(f.banks){
+    for(const [k,v] of Object.entries(f.banks)){
+      if((v.name===bkName||k===bkName)&&v.cod)return v;
+    }
+  }
+  return f.bank||{};
+}
+function getCompanyBanks(fId){
+  const f=fo(fId||S.f);
+  if(!f)return{};
+  const list=(S.f?(ix().get(fId||S.f)||{t:[]}).t:tx).filter(t=>(!S.f||t.f==(fId||S.f))&&(!S.y||t.y==S.y)&&(S.m==null||t.m==S.m)&&inP(t));
+  const counts={};
+  list.forEach(t=>{
+    const b=bankOf(t);
+    counts[b]=(counts[b]||0)+1;
+  });
+  if(f.banks){
+    Object.keys(f.banks).forEach(k=>{
+      const bName=f.banks[k].name||k;
+      if(!(bName in counts))counts[bName]=0;
+    });
+  }
+  return counts;
+}
+function setBk(b){
+  S.bk=b;
+  S.pg=0;
+  render();
+}
+const inSel=o=>inCP(o)&&(S.bk==='all'||!S.bk||bankOf(o)===S.bk);
+const vis=f=>{const o=ix().get(f.id);return !!o&&(o.f.some(inP)||o.t.some(inP))};
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
+const fpath=x=>x.path||[fo(x.f).name,x.y,String(x.m+1).padStart(2,'0')+' - '+MES[x.m],x.nm].join('/');
+let tabAnim='',compAnim='',tabIndicatorState=null;
+
+function updateTabIndicator(){
+  const container=document.querySelector('.tabs');
+  const ind=document.getElementById('tab-indicator');
+  if(!container||!ind)return;
+  const activeBtn=container.querySelector('button.on');
+  if(!activeBtn){ind.style.display='none';return}
+  ind.style.display='block';
+  const left=activeBtn.offsetLeft, width=activeBtn.offsetWidth;
+  ind.style.transform=`translate3d(${left}px,0,0)`;
+  ind.style.width=`${width}px`;
+  tabIndicatorState={left, width};
+}
+
+function setTab(k, btnEl){
+  if(k===S.tab)return;
+  const tabs=['resumo','lanc','rel','docs','conf','expl'];
+  const oldIdx=tabs.indexOf(S.tab||'resumo');
+  const newIdx=tabs.indexOf(k);
+  tabAnim=newIdx>=oldIdx?'tab-slide-left':'tab-slide-right';
+  compAnim='';
+  S.tab=k;
+  S.pg=0;
+
+  const container=document.querySelector('.tabs');
+  const ind=document.getElementById('tab-indicator');
+  if(container && ind && btnEl){
+    container.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btnEl.classList.add('on');
+    const left=btnEl.offsetLeft, width=btnEl.offsetWidth;
+    ind.style.transform=`translate3d(${left}px,0,0)`;
+    ind.style.width=`${width}px`;
+    tabIndicatorState={left, width};
+  }
+  render();
+}
+
+function triggerCompAnim(clickedEl){
+  const prevOn=document.querySelector('aside .n.on');
+  if(prevOn && clickedEl && prevOn!==clickedEl){
+    const prevRect=prevOn.getBoundingClientRect();
+    const curRect=clickedEl.getBoundingClientRect();
+    compAnim=curRect.top>=prevRect.top?'comp-slide-up':'comp-slide-down';
+  }else if(!S.f){
+    compAnim='comp-slide-up';
+  }else{
+    compAnim='comp-slide-down';
+  }
+}
+
+const sel=(f,y,m,keep,ev)=>{
+  if(ev&&ev.currentTarget)triggerCompAnim(ev.currentTarget);
+  if(!compAnim){
+    const oldIdx=folders.findIndex(x=>x.id==S.f);
+    const newIdx=folders.findIndex(x=>x.id==f);
+    if(f && S.f && f!==S.f){
+      compAnim=newIdx>=oldIdx?'comp-slide-up':'comp-slide-down';
+    }else if(f && !S.f){
+      compAnim='comp-slide-up';
+    }else if(!f && S.f){
+      compAnim='comp-slide-down';
+    }else if(f && S.f && (y!=S.y || m!=S.m)){
+      const oldY=S.y||0, newY=y||0;
+      compAnim=newY>=oldY?'comp-slide-up':'comp-slide-down';
+    }
+  }
+  tabAnim='';
+  S.f=f;S.y=y;S.m=m;S.pg=0;S.bk='all';if(f)S.oc[f]=true;const x=f&&files.find(x=>x.f==f&&(y==null||x.y==y)&&(m==null||x.m==m));
+  S.ep=x?fpath(x).split('/').slice(0,(m!=null?x.mi??2:y!=null?x.yi??1:0)+1):[];if(!keep)closeSb();render();
+};
+
+const nm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function closeSb(){document.getElementById('sb').classList.remove('open')}
+function sq(v){S.sq=v;sidebar();const e=document.getElementById('sq');e.focus();e.setSelectionRange(v.length,v.length)}
+function cc(f, ev){
+  if(ev&&ev.currentTarget)triggerCompAnim(ev.currentTarget);
+  if(S.oc[f]){
+    S.oc[f]=false;
+    if(S.f==f){compAnim='comp-slide-down';S.f=S.y=S.m=null;S.ep=[]}
+    render();
+  }else sel(f,null,null,1,ev);
+}
+// Setinha: só recolhe/expande a pasta, sem selecionar (clicar no nome continua abrindo/selecionando)
+function tgC(f,ev){ev.stopPropagation();S.oc[f]=!(S.oc[f]===true);sidebar()}
+function tgY(f,y,ev){ev.stopPropagation();const k=f+y,cur=S.open[k]??(S.f==f&&S.y==y);S.open[k]=!cur;sidebar()}
+function sidebar(){
+  let h='<div style="display:flex;align-items:center;gap:6px;margin-right:8px"><h1 style="cursor:pointer;flex:1" title="Ver todas as empresas" onclick="sel(null,null,null,1,event)">Cofre Contábil</h1><button class="sbtn" onclick="S.gear=true;render()" title="Configurações do app" aria-label="Configurações">⚙</button><button class="sbtn" onclick="askQuit()" title="Sair do app" aria-label="Sair do app">⏻</button><button class="sbtn" onclick="toggleSide()" title="Esconder menu" aria-label="Esconder menu">«</button></div><small>'+(demo?'Dados de exemplo':esc(root))+'</small><button class="btn" onclick="pick()">Apontar pasta do sistema</button>';
+  const per=(ix(),[...IXper]).sort((a,b)=>a-b),opt=v=>per.map(k=>`<option value="${k}" ${k==v?'selected':''}>${MES[k%12]}/${Math.floor(k/12)}</option>`).join(''),sty='style="width:50%;padding:5px;font-size:12px;min-width:0"';
+  h+=`<div style="margin:0 8px 12px;font-size:12px"><div style="opacity:.7;margin-bottom:4px">Período</div><div style="display:flex;gap:6px"><select ${sty} onchange="S.pf=this.value===''?null:+this.value;S.pg=0;render()"><option value="">Início</option>${opt(S.pf)}</select><select ${sty} onchange="S.pt=this.value===''?null:+this.value;S.pg=0;render()"><option value="">Fim</option>${opt(S.pt)}</select></div></div>`;
+  h+=`<div style="margin:0 8px 12px"><input id="sq" placeholder="Pesquisar empresa…" value="${esc(S.sq||'')}" oninput="sq(this.value)" style="width:100%;padding:6px 9px;font-size:13px"></div>`;
+  const sqn=S.sq?nm(S.sq):'',mt=f=>!S.sq||(f._nm??(f._nm=nm(f.name))).includes(sqn),vf=folders.map(vis),vs=folders.filter((f,i)=>vf[i]).filter(mt);
+  vs.forEach(f=>{
+    const fl=((ix().get(f.id)||{}).f||[]).filter(inP),ys=[...new Set(fl.map(x=>x.y))].sort(),opn=S.oc[f.id]===true;
+    h+=`<div class="n ${S.f==f.id&&!S.y?'on':''}" onclick="cc('${f.id}',event)"><span class="ar2" title="${opn?'Recolher':'Expandir'} sem abrir a pasta" onclick="tgC('${f.id}',event)">${opn?'▾':'▸'}</span><span>${esc(f.name)}</span><span class="c">${fl.length}</span></div>`;
+    if(opn)ys.forEach(y=>{const k=f.id+y,op=S.open[k]??(S.f==f.id&&S.y==y);
+      h+=`<div class="n ind1 ${S.f==f.id&&S.y==y&&S.m==null?'on':''}" onclick="yc('${f.id}',${y},event)"><span class="ar2" title="${op?'Recolher':'Expandir'} sem abrir a pasta" onclick="tgY('${f.id}',${y},event)">${op?'▾':'▸'}</span><span>${y}</span></div>`;
+      if(op)[...new Set(fl.filter(x=>x.y==y).map(x=>x.m))].sort((a,b)=>a-b).forEach(m=>{
+        h+=`<div class="n ind2 ${S.f==f.id&&S.y==y&&S.m==m?'on':''}" onclick="sel('${f.id}',${y},${m},false,event)">${MES[m]}</div>`});
+    });
+  });
+  if(!vs.length)h+='<div style="padding:6px 8px;opacity:.6">Nenhuma empresa encontrada.</div>';
+  const hid=folders.filter((f,i)=>!vf[i]&&mt(f));
+  if(hid.length)h+=`<details style="margin:16px 8px 0" ${S.ho?'open':''} ontoggle="S.ho=this.open"><summary style="cursor:pointer;opacity:.75" title="Sem extratos ${SRC.toUpperCase()} no período">Ocultas (${hid.length})</summary>${hid.map(f=>`<div style="padding:5px 2px;opacity:.55">${esc(f.name)}<br><span style="font-size:11px">sem dados no período</span></div>`).join('')}</details>`;
+  document.getElementById('sbc').innerHTML=h;
+}
+
+const DCLS='Distribuição de lucro';
+let CLSV=1;   // "época" da classificação: sobe a cada renderização/salvamento (invalida o cache abaixo)
+const ovk=t=>{const o=fo(t.f).ov;return o?(t.id in o?t.id:(t.lk&&t.lk in o?t.lk:null)):null};
+const rulesOf=f=>{const r=f.rules,c=f._rc;if(c&&c.v===CLSV&&c.r===r)return c.a;const a=[];for(const x of r)if(x.t)a.push([x.t.toLowerCase(),x.c]);f._rc={v:CLSV,r,a};return a};
+const dlow=t=>t._dl??(t._dl=t.ds.toLowerCase());
+const clsOf=t=>{if(t._cv===CLSV)return t._cl;
+  const f=fo(t.f),k=ovk(t);let r=null;
+  if(k!==null)r=f.ov[k]||null;
+  else{const d=dlow(t),a=rulesOf(f);for(let i=0;i<a.length;i++)if(d.includes(a[i][0])){r=a[i][1];break}}
+  t._cv=CLSV;t._cl=r;return r};
+const isDist=t=>clsOf(t)==DCLS;
+const cat=t=>clsOf(t)||'Sem classificação';
+function sums(list){let i=0,d=0,o=0;for(const t of list){if(t.v>0)i+=t.v;else if(t.v<0){if(isDist(t))d+=t.v;else o+=t.v}}d=-d;o=-o;return{i,o,d,l:i-o}}
+const isDev=t=>/devolu|estorno|reembols/i.test(t.ds);
+function missing(){const out=[];folders.filter(f=>!S.f||f.id==S.f).forEach(f=>{
+  const byY=new Map();((ix().get(f.id)||{}).f||[]).forEach(x=>{let q=byY.get(x.y);if(!q){q=new Set();byY.set(x.y,q)}q.add(x.m)});
+  byY.forEach((ms,y)=>{
+    if(S.y&&S.y!=y)return;const a=Math.min(...ms),b=Math.max(...ms);
+    for(let m=a;m<=b;m++){if(S.m!=null&&S.m!=m)continue;if((S.pf!=null&&y*12+m<S.pf)||(S.pt!=null&&y*12+m>S.pt))continue;
+      if(!ms.has(m))out.push(f.name+' — falta o extrato de '+MES[m]+'/'+y)}})});return out}
+
+function title(){const b=S.f?[fo(S.f).name,S.y,S.m!=null?MES[S.m]:null].filter(Boolean).join(' / '):'Todas as pastas',lb=k=>MES[k%12]+'/'+Math.floor(k/12);return b+(S.pf!=null||S.pt!=null?' · '+(S.pf!=null?lb(S.pf):'início')+' a '+(S.pt!=null?lb(S.pt):'hoje'):'')}
+
+function resumo(){
+  const list=stx().filter(inSel),s=sums(list);
+  const groups={};list.forEach(t=>{const k=t.y*100+t.m;(groups[k]=groups[k]||[]).push(t)});
+  const ks=Object.keys(groups).sort().slice(-12),SM={};ks.forEach(k=>SM[k]=sums(groups[k]));const mx=Math.max(1,...ks.map(k=>Math.max(SM[k].i,SM[k].o)));
+  const chart=ks.map(k=>{const q=SM[k];return`<div class="cb"><div class="bars"><i title="Entradas ${brl(q.i)}" style="height:${q.i/mx*120}px;background:var(--in)"></i><i title="Saídas ${brl(q.o)}" style="height:${q.o/mx*120}px;background:var(--out)"></i></div><em>${MES[k%100]}/${String(Math.floor(k/100)).slice(2)}</em></div>`}).join('');
+  const cats={};list.filter(t=>t.v<0&&!isDist(t)).forEach(t=>{const c=cat(t);cats[c]=(cats[c]||0)-t.v});
+  const ct=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const al=missing(),ds=list.filter(t=>t.v<0&&isDist(t)).sort((a,b)=>(b.y*10000+b.m*100+b.d)-(a.y*10000+a.m*100+a.d)),dsBy=new Map(),dp=(ds.forEach(t=>{let a=dsBy.get(t.f);if(!a){a=[];dsBy.set(t.f,a)}a.push(t)}),folders.map(f=>{const a=dsBy.get(f.id)||[];return{f,n:a.length,v:-a.reduce((x,t)=>x+t.v,0)}})).filter(x=>x.n||S.f==x.f.id),dv=list.filter(isDev).sort((a,b)=>(b.y*10000+b.m*100+b.d)-(a.y*10000+a.m*100+a.d));
+  const bks=getCompanyBanks(S.f),bkKeys=Object.keys(bks);
+  let bkBar='';
+  if(bkKeys.length>0){
+    const tot=Object.values(bks).reduce((a,b)=>a+b,0);
+    bkBar=`<div class="bk-nav" style="margin-bottom:14px"><span style="font-size:12px;color:var(--mu);font-weight:600;margin-right:2px">Bancos:</span><button class="bk-pill ${S.bk==='all'?'on':''}" onclick="setBk('all')">🏛️ Todos os bancos <span class="bk-cnt">${tot}</span></button>${bkKeys.map(b=>`<button class="bk-pill ${S.bk===b?'on':''} ${b==='Banco desconhecido'?'bk-unk':''}" onclick="setBk('${esc(b)}')">${b==='Banco desconhecido'?'⚠️ ':'🏦 '}${esc(b)} <span class="bk-cnt">${bks[b]}</span></button>`).join('')}</div>`;
+  }
+  return`${bkBar}<div class="kp"><div class="k"><span>Entradas</span><b class="pos">${brl(s.i)}</b></div><div class="k"><span>Saídas</span><b class="neg">${brl(s.o)}</b></div><div class="k"><span>Lucro do período</span><b class="${s.l>=0?'pos':'neg'}">${brl(s.l)}</b></div><div class="k"><span>Distribuído aos sócios</span><b>${brl(s.d)}</b></div></div>
+  <div class="pn"><h3>Entradas e saídas por mês</h3><div class="ch">${chart||'Sem dados nessa seleção.'}</div></div>
+  <div class="g2"><div class="pn"><h3>Distribuição de lucro</h3><div style="font-size:22px;font-weight:700">${brl(s.d)}</div><div style="color:var(--mu);margin-bottom:8px">${ds.length} lançamentos classificados como distribuição</div>${dp.map(x=>`<div class="row"><span style="flex:1">${esc(x.f.partner)}<br><span style="color:var(--mu)">${esc(x.f.name)} · ${x.n} lançamentos</span></span><b>${brl(x.v)}</b></div>`).join('')||'—'}</div>
+  <div class="pn"><h3>Onde o dinheiro saiu</h3>${ct.map(([c,v])=>`<div class="row"><span style="flex:1">${c}</span><span style="color:var(--mu)">${Math.round(v/s.o*100)}%</span><b>${brl(v)}</b></div>`).join('')||'—'}</div></div>
+  <details class="pn" ${S.avo?'open':''} ontoggle="S.avo=this.open"><summary style="cursor:pointer;font-weight:700">Avisos (${al.length})</summary><div style="margin-top:10px">${al.map(a=>`<div class="al">${esc(a)}</div>`).join('')||'Nenhum mês faltando nessa seleção.'}</div></details>
+  <details class="pn" ${S.dvo?'open':''} ontoggle="S.dvo=this.open"><summary style="cursor:pointer;font-weight:700">Devoluções (${dv.length}) · ${brl(dv.reduce((a,t)=>a+t.v,0))}</summary><div style="margin-top:10px">${dv.map(t=>`<div class="row"><span style="flex:1">${esc(t.ds)}</span><span style="color:var(--mu)">${String(t.d).padStart(2,'0')}/${MES[t.m]}/${t.y}</span><b class="${t.v>0?'pos':'neg'}">${brl(t.v)}</b></div>`).join('')||'Nenhuma devolução nessa seleção.'}</div></details>
+  <details class="pn" ${S.dso?'open':''} ontoggle="S.dso=this.open"><summary style="cursor:pointer;font-weight:700">Distribuições de lucro (${ds.length}) · ${brl(-ds.reduce((a,t)=>a+t.v,0))}</summary><div style="margin-top:10px">${ds.map(t=>`<div class="row"><span style="flex:1">${esc(t.ds)}<br><span style="color:var(--mu)">${esc(fo(t.f).name)} · ${esc(fo(t.f).partner)}</span></span><span style="color:var(--mu)">${String(t.d).padStart(2,'0')}/${MES[t.m]}/${t.y}</span><b class="neg">${brl(t.v)}</b></div>`).join('')||'Nenhuma distribuição nessa seleção.'}</div></details>`;
+}
+
+const ar=k=>S.so.k==k?(S.so.dir>0?' ▲':' ▼'):'';
+function srt(k){if(S.so.k==k)S.so.dir*=-1;else S.so={k,dir:1};S.pg=0;render()}
+const txPath=t=>{const sp=root&&root.includes('\\')?'\\':'/',r=t.path||[fo(t.f).name,t.y,String(t.m+1).padStart(2,'0')+' - '+MES[t.m],t.file].join('/');return(root?root+sp:'')+r.split('/').join(sp)};
+function catSel(t,i){const f=fo(t.f),c=clsOf(t),ov=ovk(t)!==null,o=['',...f.classes];if(c&&!f.classes.includes(c))o.push(c);
+  return`<select title="${ov?'Alterada manualmente':'Pela regra de Configurações'}" style="padding:3px 6px;font-size:12px;max-width:170px" onchange="setCls(${i},this.value)">${o.map(x=>`<option value="${esc(x)}" ${(c||'')==x?'selected':''}>${x?esc(x)+(accOf(f,x).cod?'':' !'):'Sem classificação'}</option>`).join('')}${ov?'<option value="__auto">↺ Voltar ao automático</option>':''}</select>${ov?' ✎':''}`}
+function setCls(i,v){const t=window._lp[i],f=fo(t.f);f.ov=f.ov||{};if(v=='__auto'){delete f.ov[t.id];if(t.lk)delete f.ov[t.lk]}else{if(t.lk)delete f.ov[t.lk];f.ov[t.id]=v}save();render()}
+function pager(n){
+  const ps=S.ps,pages=Math.max(1,Math.ceil(n/ps));S.pg=Math.min(S.pg,pages-1);const p=S.pg;
+  const nums=[...new Set([0,p-1,p,p+1,pages-1])].filter(i=>i>=0&&i<pages).sort((a,b)=>a-b);let h='';
+  nums.forEach((i,k)=>{if(k&&i-nums[k-1]>1)h+='<span style="color:var(--mu)">…</span>';h+=`<button class="btn ${i==p?'p':''}" onclick="S.pg=${i};render()">${i+1}</button>`});
+  return`<div class="fl" style="margin-top:10px;align-items:center"><span style="color:var(--mu)">${n?p*ps+1:0}–${Math.min(n,(p+1)*ps)} de ${n}</span><button class="btn" ${p?'':'disabled'} onclick="S.pg=${p-1};render()">‹</button>${h}<button class="btn" ${p<pages-1?'':'disabled'} onclick="S.pg=${p+1};render()">›</button><select onchange="S.ps=+this.value;S.pg=0;render()">${[25,50,100,200].map(x=>`<option value="${x}" ${x==ps?'selected':''}>${x} por página</option>`).join('')}</select></div>`;
+}
+let LSTC=null;
+const buildDm=list=>[['Data','Conta débito','Conta crédito','Valor','Cód. histórico','Histórico'],...[...list].sort((a,b)=>(a.y*10000+a.m*100+a.d)-(b.y*10000+b.m*100+b.d)).map(t=>{const f=fo(t.f),a=accOf(f,clsOf(t)).cod||'',bName=bankOf(t),bk=bankAccOf(f,bName).cod||(f.bank&&f.bank.cod)||'';return[dmy(t),t.v>0?bk:a,t.v>0?a:bk,Math.abs(t.v),t.v<0?106:132,histDom(t)]})];
+const buildExp=list=>[['Data','Descrição','Categoria','Pasta','Banco','Origem','Valor'],...list.map(t=>[String(t.d).padStart(2,'0')+'/'+String(t.m+1).padStart(2,'0')+'/'+t.y,t.ds,cat(t),fo(t.f).name,bankOf(t),t.file,t.v])];
+Object.defineProperty(window,'_dm',{configurable:true,get(){const c=LSTC;return c?(c.dm||(c.dm=buildDm(c.list))):undefined}});
+Object.defineProperty(window,'_exp',{configurable:true,get(){const c=LSTC;return c?(c.ex||(c.ex=buildExp(c.list))):undefined}});
+function lanc(){
+  let list=stx().filter(inSel);
+  if(S.tp=='in')list=list.filter(t=>t.v>0);if(S.tp=='out')list=list.filter(t=>t.v<0);
+  if(S.cat!='all')list=list.filter(t=>cat(t)==S.cat);
+  const cnt={ok:0,part:0,none:0};list.forEach(t=>cnt[conc(t).s]++);
+  if(S.cn&&S.cn!='all')list=list.filter(t=>conc(t).s==S.cn);
+  if(S.q){const qq=S.q.toLowerCase();list=list.filter(t=>dlow(t).includes(qq))}
+  const sk={d:t=>t.y*10000+t.m*100+t.d,ds:dlow,c:t=>cat(t).toLowerCase(),v:t=>t.v}[S.so.k],dv=S.so.dir;
+  list=list.map(t=>({t,k:sk(t)})).sort((a,b)=>{const x=a.k,y=b.k;return dv*(typeof x=='number'?x-y:COLL.compare(x,y))}).map(o=>o.t);
+  const cs=['Sem classificação',...folders.flatMap(f=>f.classes)];
+  LSTC={list,dm:null,ex:null};   // _dm/_exp (exportações) são montados só quando alguém usa
+  const pgr=pager(list.length);
+  const bks=getCompanyBanks(S.f),bkKeys=Object.keys(bks);
+  let bkNav='';
+  if(bkKeys.length>0){
+    const tot=Object.values(bks).reduce((a,b)=>a+b,0);
+    bkNav=`<div class="bk-nav" style="margin-bottom:12px"><button class="bk-pill ${S.bk==='all'?'on':''}" onclick="setBk('all')">🏛️ Todos os bancos <span class="bk-cnt">${tot}</span></button>${bkKeys.map(b=>`<button class="bk-pill ${S.bk===b?'on':''} ${b==='Banco desconhecido'?'bk-unk':''}" onclick="setBk('${esc(b)}')">${b==='Banco desconhecido'?'⚠️ ':'🏦 '}${esc(b)} <span class="bk-cnt">${bks[b]}</span></button>`).join('')}</div>`;
+  }
+  return`${bkNav}<div class="fl"><input placeholder="Buscar descrição" value="${esc(S.q)}" oninput="S.q=this.value;S.pg=0;rr()" id="qq">
+  <select onchange="S.tp=this.value;S.pg=0;render()"><option value="all">Entradas e saídas</option><option value="in" ${S.tp=='in'?'selected':''}>Só entradas</option><option value="out" ${S.tp=='out'?'selected':''}>Só saídas</option></select>
+  <select onchange="S.cat=this.value;S.pg=0;render()"><option value="all">Todas as categorias</option>${[...new Set(cs)].map(c=>`<option ${S.cat==c?'selected':''}>${c}</option>`).join('')}</select>
+  <select onchange="S.cn=this.value;S.pg=0;render()" title="Conciliação = classificado e ligado a uma conta contábil"><option value="all">Conciliação: todos</option><option value="ok" ${S.cn=='ok'?'selected':''}>Conciliados (${cnt.ok})</option><option value="part" ${S.cn=='part'?'selected':''}>Sem conta contábil (${cnt.part})</option><option value="none" ${S.cn=='none'?'selected':''}>Sem classificação (${cnt.none})</option></select>
+  <button class="btn p" onclick="exportRows(window._exp,'lancamentos')">Exportar para Excel (${list.length})</button><button class="btn p" onclick="exportDominio()">Exportar para o Domínio</button></div>
+  <div class="lg"><span><span class="cc cc-ok">✔</span>Conciliado (classificado + conta contábil)</span><span><span class="cc cc-part">◐</span>Classificado, sem conta contábil</span><span><span class="cc cc-none">○</span>Sem classificação</span></div>
+  <div class="tw"><table class="rz" style="width:${CW.reduce((a,b)=>a+b,0)}px"><colgroup>${CW.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tr><th title="Conciliação"></th><th class="sh" onclick="srt('d')" title="Ordenar por data">Data${ar('d')}${rzh(1)}</th><th class="sh" onclick="srt('ds')" title="Ordenar de A a Z e de Z a A">Descrição${ar('ds')}${rzh(2)}</th><th class="sh" onclick="srt('c')" title="Ordenar de A a Z e de Z a A">Categoria${ar('c')}${rzh(3)}</th><th class="r sh" onclick="srt('v')" title="Ordenar do menor ao maior e do maior ao menor">Valor${ar('v')}${rzh(4)}</th><th></th></tr>
+  ${(window._lp=list.slice(S.pg*S.ps,(S.pg+1)*S.ps)).map((t,i)=>`<tr class="rk-${conc(t).s}"><td>${badge(t)}</td><td>${String(t.d).padStart(2,'0')}/${String(t.m+1).padStart(2,'0')}/${t.y}</td><td title="${esc(t.ds)}">${S.bk==='all'?`<span class="bk-tag" title="Banco">${esc(bankOf(t))}</span>`:''}${esc(t.ds)}</td><td>${catSel(t,i)}</td><td class="r ${t.v>0?'pos':'neg'}">${brl(t.v)}</td><td><button class="btn" style="padding:2px 7px;font-size:12px;cursor:pointer" title="${esc(txPath(t))}\nAbrir pasta no Windows Explorer" onclick="revealFile('${esc(t.path)}');event.stopPropagation()">📁</button></td></tr>`).join('')}
+  </table></div>${pgr}`;
+}
+function rr(){const v=S.q;document.getElementById('mn').innerHTML=mainHtml();const e=document.getElementById('qq');if(e){e.focus();e.setSelectionRange(v.length,v.length)}}
+
+function docs(){
+  const list=files.filter(inSel);
+  const tps=['Extrato bancário','Nota fiscal','Comprovante'],pgr=pager(list.length);
+  return`<div class="kp">${tps.map(t=>`<div class="k"><span>${t}</span><b>${list.filter(x=>x.tp==t).length}</b></div>`).join('')}</div>
+  <div class="tw"><table><tr><th>Arquivo</th><th>Tipo (detectado)</th><th>Pasta</th><th>Período</th><th></th></tr>
+  ${list.slice(S.pg*S.ps,(S.pg+1)*S.ps).map(x=>`<tr><td>${esc(x.nm)}</td><td><span class="tg">${x.tp}</span></td><td>${esc(fo(x.f).name)}</td><td>${MES[x.m]}/${x.y}</td><td><button class="btn" style="padding:2px 7px;font-size:12px;cursor:pointer" title="Abrir pasta no Windows Explorer" onclick="revealFile('${esc(x.path)}')">📁</button></td></tr>`).join('')}</table></div>${pgr}`;
+}
+
+function extra(){return`<div class="pn"><h3>Como a pasta é lida</h3><p style="margin:0;color:var(--mu)">Estrutura: <b>Empresa / Ano / Mês / arquivos</b>. Os lançamentos vêm dos extratos <b>.ofx</b> (padrão) ou dos extratos em <b>.pdf</b>, conforme o botão <b>Ler de</b> no canto superior direito (o menu mostra só as empresas com extratos da fonte escolhida); PDFs e demais arquivos são apenas organizados na lista de documentos, nunca lidos. Nomes com "extrato", "nf" ou "comprovante" definem o tipo do documento.</p></div><div class="pn"><h3>Tema</h3><button class="btn" onclick="toggleTheme()">Alternar claro/escuro</button></div>`}
+function conf(){
+  if(!folders.length)return'';
+  if(!S.f)return`<div class="pn"><h3>Escolha uma empresa</h3><p style="color:var(--mu);margin-top:0">Selecione a empresa para configurar as contas bancárias e as classificações.</p><div class="row">${folders.map(f=>`<button class="btn" onclick="sel('${f.id}',null,null)">${esc(f.name)}</button>`).join('')}</div></div>`+extra();
+  const f=fo(S.f),fx=(ix().get(f.id)||{t:[]}).t,m=fx.filter(t=>clsOf(t)),rv=esc(S.rtv||'');
+  const isMonthView=S.m!==null;
+  let bankSection='';
+
+  if(isMonthView){
+    const mFiles=sfiles.filter(x=>x.f==f.id&&(S.y==null||x.y==S.y)&&x.m==S.m);
+    const unlocated=mFiles.filter(x=>!isLocatedFile(f,x));
+    const located=mFiles.filter(x=>isLocatedFile(f,x));
+
+    if(unlocated.length>0){
+      const unlocatedRows=unlocated.map(x=>{
+        const curName=bankOf(x);
+        const curCod=bankAccOf(f,curName).cod||'';
+        return `<div style="background:var(--bg);border:1px solid var(--out);border-radius:var(--r);padding:12px 14px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div style="flex:1;min-width:200px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:16px">⚠️</span>
+                <b style="font-size:14px">${esc(x.nm)}</b>
+                <span class="tg" style="background:#5a2a2a;color:#fca5a5;font-size:11px">Banco não localizado</span>
+                <button class="btn" style="padding:2px 7px;font-size:12px;cursor:pointer" title="Abrir pasta no Windows Explorer" onclick="revealFile('${esc(x.path)}')">📁</button>
+              </div>
+              <div style="color:var(--mu);font-size:12px;margin-top:4px">${MES[x.m]}/${x.y} · ${esc(x.path)}</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label style="font-size:12px;color:var(--mu)">Apontar banco:</label>
+              <select onchange="setFileBank('${f.id}','${esc(x.path)}',this.value)" style="padding:4px 8px;font-size:12px;max-width:170px">
+                <option value="">Selecione o banco…</option>
+                <option value="Banco do Brasil">Banco do Brasil</option>
+                <option value="Bradesco">Bradesco</option>
+                <option value="Caixa Econômica">Caixa Econômica</option>
+                <option value="C6 Bank">C6 Bank</option>
+                <option value="Banco Inter">Banco Inter</option>
+                <option value="Itaú">Itaú</option>
+                <option value="Nubank">Nubank</option>
+                <option value="Santander">Santander</option>
+                <option value="Sicoob">Sicoob</option>
+                <option value="Sicredi">Sicredi</option>
+                <option value="Banco Safra">Banco Safra</option>
+                <option value="PicPay">PicPay</option>
+                <option value="PagBank">PagBank</option>
+                <option value="Mercado Pago">Mercado Pago</option>
+                <option value="__custom">Outro banco…</option>
+              </select>
+
+              <label style="font-size:12px;color:var(--mu);margin-left:4px">Conta contábil:</label>
+              <input value="${esc(curCod)}" placeholder="Ex.: 101" 
+                     oninput="setBankCod('${f.id}','${esc(curName)}',this.value)" 
+                     style="width:90px;padding:4px 8px;font-size:12px">
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      let locInfo='';
+      if(located.length>0){
+        locInfo=`<div style="margin-top:12px;font-size:12.5px;color:var(--mu);margin-bottom:6px">Extratos já identificados em ${MES[S.m]}/${S.y}:</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${located.map(x=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r)">
+            <span style="display:inline-flex;align-items:center;gap:8px"><span>🏦</span><b>${esc(x.nm)}</b><span class="tg">${esc(bankOf(x))}</span></span>
+            <button class="btn" style="padding:2px 7px;font-size:12px;cursor:pointer" title="Abrir pasta no Windows Explorer" onclick="revealFile('${esc(x.path)}')">📁</button>
+          </div>`).join('')}
+        </div>`;
+      }
+
+      bankSection=`<div class="pn">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <h3 style="margin:0">Extrato não localizado em ${MES[S.m]}/${S.y}</h3>
+        </div>
+        <p style="color:var(--mu);margin-top:0;margin-bottom:12px">O extrato deste mês não teve o banco reconhecido automaticamente. Aponte qual banco ele é abaixo.</p>
+        ${unlocatedRows}
+        ${locInfo}
+      </div>`;
+    }else{
+      const locRows=located.map(x=>{
+        const curName=bankOf(x);
+        const curCod=bankAccOf(f,curName).cod||'';
+        return `<div style="background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:10px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span>🏦</span>
+            <b style="font-size:13.5px">${esc(x.nm)}</b>
+            <span class="tg">${esc(curName)}</span>
+            <button class="btn" style="padding:2px 7px;font-size:12px;cursor:pointer" title="Abrir pasta no Windows Explorer" onclick="revealFile('${esc(x.path)}')">📁</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="font-size:12px;color:var(--mu)">Conta contábil:</label>
+            <input value="${esc(curCod)}" placeholder="Ex.: 101" 
+                   oninput="setBankCod('${f.id}','${esc(curName)}',this.value)" 
+                   style="width:90px;padding:4px 8px;font-size:12px">
+            <span class="wn" title="Sem conta contábil cadastrada" style="visibility:${curCod?'hidden':'visible'}">!</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      bankSection=`<div class="pn">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <h3 style="margin:0">Extratos de ${MES[S.m]}/${S.y}</h3>
+        </div>
+        <p style="color:var(--in);margin-top:0;margin-bottom:12px;font-weight:600">✓ Todos os extratos deste mês foram identificados.</p>
+        ${locRows||'<p style="color:var(--mu);margin:0">Nenhum extrato '+SRC.toUpperCase()+' encontrado neste mês.</p>'}
+      </div>`;
+    }
+  }else{
+    const bankMap={};
+    sfiles.filter(x=>x.f==f.id).forEach(x=>{
+      const b=bankOf(x);
+      bankMap[b]=bankMap[b]||[];
+      bankMap[b].push(x);
+    });
+    if(f.banks){
+      Object.keys(f.banks).forEach(k=>{
+        const bName=f.banks[k].name||k;
+        if(bName!=='Banco desconhecido'&&!bankMap[bName])bankMap[bName]=[];
+      });
+    }
+
+    const bankKeys=Object.keys(bankMap);
+    if(!bankKeys.length)bankKeys.push('Banco desconhecido');
+
+    const bankRows=bankKeys.map(bName=>{
+      const bCfg=(f.banks&&(f.banks[bName]||Object.values(f.banks).find(v=>v.name==bName)))||{};
+      const curCod=bCfg.cod||bankAccOf(f,bName).cod||'';
+      const fList=bankMap[bName]||[];
+      const txCount=fx.filter(t=>bankOf(t)==bName).length;
+      const isUnknown=(bName==='Banco desconhecido');
+
+      return `<div style="background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:10px 14px;margin-bottom:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div style="flex:1;min-width:200px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:16px">${isUnknown?'⚠️':'🏦'}</span>
+              <b style="font-size:14px">${esc(bName)}</b>
+              ${isUnknown?`<span class="tg" style="background:#5a2a2a;color:#fca5a5;font-size:11px">Não identificado</span>`:''}
+            </div>
+            <div style="color:var(--mu);font-size:12px;margin-top:2px">
+              ${txCount} lançamento(s) em ${fList.length} extrato(s)
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <label style="font-size:12px;color:var(--mu)">Conta contábil:</label>
+            <input value="${esc(curCod)}" placeholder="Ex.: 101" 
+                   oninput="setBankCod('${f.id}','${esc(bName)}',this.value)" 
+                   style="width:100px;padding:4px 8px;font-size:12px">
+            <span class="wn" title="Sem conta contábil cadastrada para este banco" style="visibility:${curCod?'hidden':'visible'}">!</span>
+          </div>
+        </div>
+
+        ${fList.length?`
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+            ${fList.map(x=>`
+              <span class="tg" style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px">
+                ${esc(x.nm)}
+                <button class="sbtn" style="color:var(--tx);padding:0 3px;font-size:12px;cursor:pointer" title="Abrir pasta no Windows Explorer" onclick="revealFile('${esc(x.path)}')">📁</button>
+              </span>
+            `).join('')}
+          </div>
+        `:''}
+      </div>`;
+    }).join('');
+
+    bankSection=`<div class="pn">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <h3 style="margin:0">Contas bancárias de ${esc(f.name)}</h3>
+        <button class="btn" onclick="addCustomBank('${f.id}')" style="font-size:12px">+ Adicionar banco</button>
+      </div>
+      <p style="color:var(--mu);margin-top:0;margin-bottom:12px">Configure a conta contábil de cada banco (usada na exportação para o Domínio). Para configurar um mês específico, selecione o mês no menu lateral.</p>
+      ${bankRows}
+    </div>`;
+  }
+
+  return bankSection+`
+  <div class="pn"><h3>Classificações personalizadas</h3><p style="color:var(--mu);margin-top:0">Informe um trecho da descrição e como ele será classificado. "Distribuição de lucro" alimenta o quadro de distribuição; as demais aparecem em "Onde o dinheiro saiu".</p>
+  <div class="row"><input id="rt" value="${rv}" placeholder="Trecho da descrição (ex.: sabesp)" style="flex:1;min-width:190px">${cdHtml(f)}<button class="btn" onclick="newCls()">+ Classificação</button><button class="btn p" onclick="addRule('${f.id}')">Adicionar trecho</button></div>
+  ${S.nc?`<div class="row"><input id="nc" placeholder="Nome da nova classificação" style="flex:1;min-width:190px"><span style="display:inline-flex;align-items:center;gap:6px"><input id="nca" placeholder="Conta contábil (opcional)" style="width:200px" oninput="document.getElementById('ncw').style.visibility=this.value.trim()?'hidden':'visible'"><span class="wn" id="ncw" title="Sem conta contábil">!</span></span><button class="btn p" onclick="saveCls('${f.id}')">Salvar classificação</button><button class="btn" onclick="S.nc=false;render()">Cancelar</button></div>`:''}
+  <div style="margin-top:10px">${f.rules.map((r,i)=>{const a=accOf(f,r.c),cod=a&&a.cod;return`<div class="row" style="align-items:center;gap:10px"><span style="flex:1">“${esc(r.t)}”</span><span class="tg">${esc(r.c)}</span>${cod?`<span class="tg" style="opacity:.9;border:1px solid var(--ln);font-weight:600" title="Conta contábil associada a esta classificação">Conta: <b>${esc(cod)}</b></span>`:`<span class="tg" style="opacity:.6;border:1px dashed var(--ln);color:var(--mu)" title="Nenhuma conta contábil cadastrada">Sem conta</span>`}<button class="btn" onclick="delRule('${f.id}',${i})">Remover</button></div>`}).join('')||'<span style="color:var(--mu)">Nenhum trecho cadastrado.</span>'}</div></div>
+  <details class="pn" ${S.rco?'open':''} ontoggle="S.rco=this.open"><summary style="cursor:pointer;font-weight:700">Transações reconhecidas (${m.length}) · ${brl(m.reduce((a,t)=>a+t.v,0))}</summary><div style="margin-top:10px">${m.slice(-100).reverse().map(t=>`<div class="row"><span style="flex:1">${esc(t.ds)}</span><span class="tg">${esc(clsOf(t))}</span><span style="color:var(--mu)">${MES[t.m]}/${t.y}</span><b>${brl(t.v)}</b></div>`).join('')||'Nenhuma transação reconhecida ainda.'}</div></details>`+extra();
+}
+function addRule(id){const f=fo(id),t=document.getElementById('rt').value.trim(),c=curCls(f);
+  if(!t)return toast('Digite o trecho da descrição.');if(f.rules.some(r=>r.t.toLowerCase()==t.toLowerCase()))return toast('Esse trecho já está na lista.');
+  f.rules.push({t,c});S.rtv='';S.rcv=c;save();render()}
+
+function newCls(){keepRt();S.nc=true;render();setTimeout(()=>{const e=document.getElementById('nc');e&&e.focus()},0)}
+function saveCls(id){const f=fo(id),n=document.getElementById('nc').value.trim(),a=document.getElementById('nca').value.trim();
+  if(n){let c=f.classes.find(c=>c.toLowerCase()==n.toLowerCase());if(!c){c=n;f.classes.push(c)}S.rcv=c;
+    if(a){f.acc=f.acc||{};(f.acc[c]=f.acc[c]||{}).cod=a}}
+  S.nc=false;save();render()}
+function yc(f,y){const k=f+y,cur=S.open[k]??(S.f==f&&S.y==y);
+  if(cur&&S.f==f&&S.y==y&&S.m==null){S.open[k]=false;render()}else{S.open[k]=true;sel(f,y,null,1)}}
+
+async function exportRows(rows,name){const r=await post('/api/export',{rows,name});toast(r.error||'Planilha salva em '+r.path)}
+async function exportPdf(m){const r=await post('/api/pdf',{mode:m,...window._rpdf,rows:window._rexp.slice(1).map(r=>[r[0],r[1],r[2],r[5]])});toast(r.error||'PDF salvo em '+r.path)}
+const histData=()=>fetch('/api/pdfs').then(r=>r.json());
+async function openPdf(i){const r=await post('/api/openpdf',{path:S.hist.items[i].path});if(r.error)toast(r.error)}
+async function revealPdf(i){const r=await post('/api/revealpdf',{path:S.hist.items[i].path});if(r.error)toast(r.error)}
+const CFGK=['partner','rules','classes','ov','acc','bank','banks','file_banks'];
+let cv=0,pend=0,saveQ=Promise.resolve(),saveErr=false,svT;
+function setSv(st){const e=document.getElementById('sv');if(!e)return;clearTimeout(svT);
+  if(st=='saving'){e.className='on';e.innerHTML='<i class="sp"></i>Salvando…'}
+  else if(st=='saved'){e.className='on ok';e.textContent='✓ Salvo';svT=setTimeout(()=>{e.className=''},1800)}
+  else{e.className='on er';e.innerHTML='Não consegui salvar. <u onclick="save()">Tentar de novo</u>'}}
+// Cada save() tira uma "foto" do estado e entra numa fila: as gravações chegam ao servidor na ordem certa,
+// e o recarregamento automático não sobrescreve alterações que ainda estão a caminho.
+function save(){
+  CLSV++;cv++;pend++;setSv('saving');
+  const body=JSON.stringify(folders.map(f=>({name:f.name,partner:f.partner,rules:f.rules,classes:f.classes,ov:f.ov||{},acc:f.acc||{},bank:f.bank||{},banks:f.banks||{},file_banks:f.file_banks||{}})));
+  const send=async()=>{for(let t=0;t<3;t++){try{const r=await(await fetch('/api/config',{method:'POST',body})).json();if(r.ok)return true}catch(e){}await new Promise(r=>setTimeout(r,400*(t+1)))}return false};
+  saveQ=saveQ.then(send).then(ok=>{saveErr=!ok}).finally(()=>{pend--;if(!pend)setSv(saveErr?'err':'saved')});
+}
+function saveSoon(){CLSV++;cv++;clearTimeout(saveSoon.t);saveSoon.t=setTimeout(()=>{saveSoon.t=0;save()},500)}
+function flushSave(){if(saveSoon.t){clearTimeout(saveSoon.t);saveSoon.t=0;save()}}
+async function openFile(p){const r=await post('/api/open',{path:p});if(r.error)toast(r.error)}
+function expl(){
+  const p=S.ep,pre=p.length?p.join('/')+'/':'',seen={},it=[];
+  files.forEach(x=>{const fp=fpath(x);if(!fp.startsWith(pre))return;const r=fp.slice(pre.length).split('/');
+    if(r.length>1){let d=seen[r[0]];if(!d){d=seen[r[0]]={d:1,n:r[0],c:0};it.push(d)}d.c++}
+    else it.push({n:r[0],s:x.tp,p:x.path})});
+  it.forEach(x=>{if(x.d)x.s=x.c+' arquivos'});
+  it.sort((a,b)=>(b.d||0)-(a.d||0)||COLLN.compare(a.n,b.n));
+  window._it=it;
+  const bc=`<div class="fl"><button class="btn" ${p.length?'':'disabled'} onclick="S.ep=S.ep.slice(0,-1);render()">↑ Subir</button><button class="btn" onclick="S.ep=[];render()">Raiz</button>${p.map((s,i)=>`<button class="btn" onclick="S.ep=S.ep.slice(0,${i+1});render()">${esc(s)}</button>`).join('')}</div>`;
+  return bc+`<div class="tw">${it.map((x,i)=>`<div class="ex" onclick="exOpen(${i})"><span>${x.d?'📁':'📄'}</span><span style="flex:1">${esc(x.n)}</span><span style="color:var(--mu)">${esc(x.s||'')}</span></div>`).join('')||'<div class="ex">Pasta vazia</div>'}</div>`;
+}
+function exOpen(i){const x=window._it[i];if(x.d){S.ep=[...S.ep,x.n];render()}else openFile(x.p)}
+function bkBarHtml(mb){
+  const bks=getCompanyBanks(S.f),bkKeys=Object.keys(bks);
+  if(!bkKeys.length)return'';
+  const tot=Object.values(bks).reduce((a,b)=>a+b,0);
+  return`<div class="bk-nav" style="margin-bottom:${mb}px"><span style="font-size:12px;color:var(--mu);font-weight:600;margin-right:2px">Bancos:</span><button class="bk-pill ${S.bk==='all'?'on':''}" onclick="setBk('all')">🏛️ Todos os bancos <span class="bk-cnt">${tot}</span></button>${bkKeys.map(b=>`<button class="bk-pill ${S.bk===b?'on':''} ${b==='Banco desconhecido'?'bk-unk':''}" onclick="setBk('${esc(b)}')">${b==='Banco desconhecido'?'⚠️ ':'🏦 '}${esc(b)} <span class="bk-cnt">${bks[b]}</span></button>`).join('')}</div>`;
+}
+function relat(){
+  S.ri=S.ri||{};S.rt=S.rt||'';
+  const lab=t=>{const c=clsOf(t);return c==DCLS?'Distribuições de lucro':c?c:isDev(t)?'Devoluções e estornos':/pix/i.test(t.ds)?(t.v<0?'Pix enviados':'Pix recebidos'):'Sem classificação'};
+  const all=stx().filter(inSel),L={},labs=all.map(lab);
+  all.forEach((t,i)=>{const l=labs[i],q=L[l]=L[l]||{n:0,v:0};q.n++;q.v+=t.v});
+  const ls=Object.keys(L).sort((a,b)=>L[b].v-L[a].v);window._ri=ls;
+  const terms=S.rt.split('\n').map(s=>s.trim().toLowerCase()).filter(Boolean),on=l=>S.ri[l]!==false;
+  const kept=[],kl=[],g={};
+  all.forEach((t,i)=>{if(on(labs[i])||terms.some(w=>dlow(t).includes(w))){kept.push(t);kl.push(labs[i])}});
+  kept.forEach((t,i)=>{const c=kl[i],q=g[c]=g[c]||{i:0,o:0};t.v>0?q.i+=t.v:q.o-=t.v});
+  const i=Object.values(g).reduce((a,q)=>a+q.i,0),o=Object.values(g).reduce((a,q)=>a+q.o,0),cut=all.length-kept.length;
+  window._rexp=[['Data','Descrição','Grupo','Pasta','Origem','Valor'],...kept.map((t,n)=>[t,kl[n]]).sort((a,b)=>(a[0].y*10000+a[0].m*100+a[0].d)-(b[0].y*10000+b[0].m*100+b[0].d)).map(([t,l])=>[String(t.d).padStart(2,'0')+'/'+String(t.m+1).padStart(2,'0')+'/'+t.y,t.ds,l,fo(t.f).name,t.file,t.v])];
+  window._rpdf={title:title(),i,o,cut,groups:Object.entries(g).map(([c,q])=>[c,q.i,q.o,q.i-q.o])};
+  window._rep=['Relatório: '+title(),'Entradas: '+brl(i),'Saídas: '+brl(o),'Resultado: '+brl(i-o),'',...Object.entries(g).map(([c,q])=>c+': entradas '+brl(q.i)+' | saídas '+brl(q.o)),'','Não incluído: '+cut+' transações'].join('\n');
+  return bkBarHtml(14)+`<div class="g2"><div class="pn"><h3>O que entra no relatório</h3>
+  <div class="fl"><button class="btn" onclick="S.ri={};render()">Marcar todos</button><button class="btn" onclick="S.ri=Object.fromEntries(window._ri.map(l=>[l,false]));render()">Desmarcar todos</button></div>
+  ${ls.map((l,k)=>`<label class="ck"><input type="checkbox" ${on(l)?'checked':''} onchange="S.ri[window._ri[${k}]]=this.checked;render()"><span style="flex:1">${esc(l)}</span><span style="color:var(--mu)">${L[l].n} · ${brl(L[l].v)}</span></label>`).join('')||'Sem transações nessa seleção.'}</div>
+  <div class="pn"><h3>Incluir também o que contiver</h3><p style="color:var(--mu);margin-top:0">Um trecho de descrição por linha. Essas transações entram no relatório mesmo que o grupo delas esteja desmarcado.</p><textarea rows="6" style="width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:8px" onchange="S.rt=this.value;render()">${esc(S.rt)}</textarea></div></div>
+  <div class="kp"><div class="k"><span>Entradas</span><b class="pos">${brl(i)}</b></div><div class="k"><span>Saídas</span><b class="neg">${brl(o)}</b></div><div class="k"><span>Resultado</span><b class="${i-o>=0?'pos':'neg'}">${brl(i-o)}</b></div><div class="k"><span>Não incluído</span><b>${cut}</b></div></div>
+  <div class="fl"><button class="btn p" onclick="navigator.clipboard.writeText(window._rep).then(()=>toast('Relatório copiado.')).catch(()=>toast('Não consegui copiar neste ambiente.'))">Copiar relatório</button><button class="btn p" onclick="exportRows(window._rexp,'relatorio')">Exportar para Excel (${kept.length})</button><details class="dd"><summary class="btn">Gerar PDF ▾</summary><div class="ddm"><button onclick="exportPdf('portrait')">Retrato</button><button onclick="exportPdf('landscape')">Paisagem</button></div></details><button class="btn" onclick="showHist()">Histórico de PDFs</button></div>
+  <div class="tw"><table><tr><th>Grupo</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Saldo</th></tr>${Object.entries(g).sort((a,b)=>(b[1].i+b[1].o)-(a[1].i+a[1].o)).map(([c,q])=>`<tr><td>${esc(c)}</td><td class="r pos">${brl(q.i)}</td><td class="r neg">${brl(q.o)}</td><td class="r">${brl(q.i-q.o)}</td></tr>`).join('')||'<tr><td colspan="4">Nada selecionado para o relatório.</td></tr>'}</table></div>`;
+}
+(function(){
+  const c=document.getElementById('bg');if(!c||!c.getContext)return;
+  const x=c.getContext('2d');let W,H,col=['#888','#c4613d'],last=0,fr=0;
+  const D=[{x:.18,y:.28,r:46,s:.11,p:0,c:0},{x:.78,y:.62,r:58,s:.08,p:2,c:1},{x:.45,y:.9,r:40,s:.1,p:4,c:0}];
+  function size(){W=c.width=Math.max(300,window.innerWidth>>1);H=c.height=Math.max(200,window.innerHeight>>1)}
+  size();window.addEventListener('resize',size);
+  function draw(ts){requestAnimationFrame(draw);
+    if(document.body.classList.contains('noanim')||ts-last<66)return;last=ts;
+    if(!(fr++%45)){const cs=getComputedStyle(document.documentElement);col=[cs.getPropertyValue('--tx').trim()||'#888',cs.getPropertyValue('--ac').trim()||'#c4613d']}
+    const t=ts/1000;x.clearRect(0,0,W,H);
+    D.forEach(d=>{const cx=(d.x+.07*Math.sin(t*d.s+d.p))*W,cy=(d.y+.07*Math.cos(t*d.s*.8+d.p))*H;x.beginPath();
+      for(let k=1;k<=16;k++){const R=k*d.r*.4;for(let a=0;a<=48;a++){const th=a/48*6.2832,w=1+.14*Math.sin(th*3+t*d.s*1.6+k*.45+d.p)+.08*Math.sin(th*5-t*d.s+k*.3)+.05*Math.sin(th*2+k*.2+t*.05);
+        const px=cx+Math.cos(th)*R*w,py=cy+Math.sin(th)*R*w;a?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()}
+      x.fillStyle=col[d.c];x.fill('evenodd')})}
+  requestAnimationFrame(draw)})();
+let userAudio=true;
+try{const sa=localStorage.getItem('cc_audio');if(sa!==null)userAudio=sa==='1'}catch(e){}
+let heroActive=false,AUES=null,AUData=null;
+function syncAudio(){
+  const heroEl=document.getElementById('hero-wave');
+  const inFocus=(typeof document.hasFocus==='function'?document.hasFocus():true)&&!document.hidden;
+  const noAnim=document.body.classList.contains('noanim');
+  heroActive=!!heroEl&&inFocus&&!noAnim&&userAudio;
+  const needed=userAudio&&inFocus&&!noAnim;
+  if(needed&&!AUES){
+    try{
+      const es=new EventSource('/api/audio-stream');
+      es.onmessage=function(e){try{AUData=JSON.parse(e.data)}catch(err){}};
+      es.onerror=function(){if(es.readyState===EventSource.CLOSED){closeAudioStream()}};
+      AUES=es;
+    }catch(e){}
+  }else if(!needed&&AUES){
+    closeAudioStream();
+  }
+}
+function closeAudioStream(){
+  if(AUES){try{AUES.close()}catch(e){}AUES=null}
+  AUData=null;
+}
+function setAudioCfg(v){
+  userAudio=!!v;
+  try{localStorage.setItem('cc_audio',userAudio?'1':'0')}catch(e){}
+  syncAudio();
+  render();
+}
+function toggleTheme(){
+  const cur=(document.documentElement.dataset.theme||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem('cc_theme',next)}catch(e){}
+  render();
+}
+window.addEventListener('focus',syncAudio);
+window.addEventListener('blur',syncAudio);
+document.addEventListener('visibilitychange',syncAudio);
+(function(){
+  const c=document.getElementById('wave');if(!c||!c.getContext)return;
+  const x=c.getContext('2d'),N=44,h=new Array(N).fill(0);let col='#c4613d',last=0,fr=0,data=null;
+  function draw(ts){requestAnimationFrame(draw);
+    if(document.body.classList.contains('noanim')||ts-last<33)return;
+    const dpr=window.devicePixelRatio||1,w=c.clientWidth,hh=c.clientHeight;if(!w)return;last=ts;
+    if(c.width!=Math.round(w*dpr)||c.height!=Math.round(hh*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(hh*dpr)}
+    if(!(fr++%60))col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||col;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);
+    if(userAudio&&AUData){data=AUData}else{data=null}
+    const bw=w/N,t=ts/1000;x.fillStyle=col;
+    for(let i=0;i<N;i++){let v;
+      if(userAudio&&data){v=Math.min(1,(data[Math.floor(Math.pow(i/N,1.5)*data.length*.7)]/255)*1.15)}
+      else v=.04+.03*(1+Math.sin(t*.9+i*.5))/2;
+      h[i]=Math.max(v,h[i]*.88);x.fillRect(i*bw+1,0,bw-2,Math.max(2,h[i]*(hh-4)))}
+    x.globalCompositeOperation='destination-out';const g=x.createLinearGradient(0,0,0,hh);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.9)');x.fillStyle=g;x.fillRect(0,0,w,hh);x.globalCompositeOperation='source-over'}
+  requestAnimationFrame(draw)})();
+(function(){
+  const N=54,h=new Array(N).fill(0);let col='#c4613d',last=0,fr=0;
+  function drawHero(ts){
+    requestAnimationFrame(drawHero);
+    const c=document.getElementById('hero-wave');if(!c||!c.getContext)return;
+    const x=c.getContext('2d');
+    if(document.body.classList.contains('noanim')||!heroActive){
+      if(c.width){x.clearRect(0,0,c.width,c.height);h.fill(0)}
+      return;
+    }
+    if(ts-last<33)return;last=ts;
+    const dpr=window.devicePixelRatio||1,w=c.clientWidth,hh=c.clientHeight;if(!w)return;
+    if(c.width!=Math.round(w*dpr)||c.height!=Math.round(hh*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(hh*dpr)}
+    if(!(fr++%60))col=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||col;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);
+    const data=AUData,bw=w/N,t=ts/1000;x.fillStyle=col;
+    for(let i=0;i<N;i++){let v;
+      if(data){
+        const idx=Math.floor(Math.pow(Math.abs(i-(N-1)/2)/((N-1)/2),1.35)*data.length*.75);
+        v=Math.min(1,(data[Math.min(data.length-1,idx)]/255)*1.3);
+      }else{
+        v=.04+.03*(1+Math.sin(t*1.2+i*.35))/2;
+      }
+      h[i]=Math.max(v,h[i]*.85);
+      const barH=Math.max(2,h[i]*(hh-4)),py=(hh-barH)/2,px=i*bw+1,pw=Math.max(2,bw-2);
+      if(x.roundRect){x.beginPath();x.roundRect(px,py,pw,barH,2);x.fill()}
+      else{x.fillRect(px,py,pw,barH)}
+    }
+  }
+  requestAnimationFrame(drawHero);
+})();
+function openSb(){const a=document.getElementById('sb');a.classList.add('open','opening');setTimeout(()=>a.classList.remove('opening'),900)}
+function toggleSb(){const a=document.getElementById('sb');a.classList.contains('open')?closeSb():openSb()}
+function toggleSide(){if(window.innerWidth<=760){closeSb();return}
+  S.sc=!S.sc;document.getElementById('app').classList.toggle('sc',S.sc);try{localStorage.setItem('cc_sc',S.sc?'1':'0')}catch(e){}
+  if(!S.sc){const a=document.getElementById('sb');a.classList.add('opening');setTimeout(()=>a.classList.remove('opening'),900)}render()}
+try{S.sc=localStorage.getItem('cc_sc')=='1'}catch(e){}
+document.getElementById('app').classList.toggle('sc',!!S.sc);
+async function showHist(){S.hist=await histData();render()}
+function histHtml(){const h=S.hist;return`<div class="md" onclick="if(event.target==this){S.hist=null;render()}"><div class="pn" style="max-width:640px"><h3>Histórico de PDFs gerados</h3><p style="color:var(--mu);margin-top:0">Pasta de destino: <b>${esc(h.dir)}</b><br><span style="font-size:12px">PDFs apagados ou movidos saem da lista automaticamente.</span></p>${h.items.map((x,i)=>`<div class="row"><span style="flex:1;min-width:200px"><b>${esc(x.name)}</b><br><span style="color:var(--mu);font-size:12px">${new Date(x.when).toLocaleString('pt-BR')} · ${x.mode=='landscape'?'paisagem':'retrato'}${x.title?' · '+esc(x.title):''}</span></span>${x.exists?`<button class="btn" onclick="openPdf(${i})">Abrir</button><button class="btn" onclick="revealPdf(${i})">Mostrar na pasta</button>`:'<span style="color:var(--mu)">arquivo movido ou apagado</span>'}</div>`).join('')||'<p>Nenhum PDF gerado ainda.</p>'}<div class="fl" style="margin-top:12px"><button class="btn p" onclick="S.hist=null;render()">Fechar</button></div></div></div>`}
+function setAnim(v){S.na=v;document.body.classList.toggle('noanim',v);try{localStorage.setItem('cc_noanim',v?'1':'0')}catch(e){}syncAudio();render()}
+try{S.na=localStorage.getItem('cc_noanim')=='1'}catch(e){}
+try{const st=localStorage.getItem('cc_theme');if(st)document.documentElement.dataset.theme=st}catch(e){}
+document.body.classList.toggle('noanim',!!S.na);
+/* ═══ Confirmação genérica (pop-up) ═══ */
+function ask({title,text='',ok='Confirmar',cancel='Cancelar',danger=false}){
+  return new Promise(res=>{
+    const prev=document.activeElement,w=document.createElement('div');w.className='md';w.style.zIndex=10000;
+    w.innerHTML=`<div class="pn" role="alertdialog" aria-modal="true" style="max-width:430px"><h3 style="font-size:16px">${esc(title)}</h3><div style="color:var(--mu);margin:0 0 16px;line-height:1.5">${text}</div><div class="fl" style="justify-content:flex-end;margin:0"><button class="btn" data-r="0">${esc(cancel)}</button><button class="btn ${danger?'dg':'p'}" data-r="1">${esc(ok)}</button></div></div>`;
+    const done=v=>{document.removeEventListener('keydown',kd,true);w.remove();try{prev&&prev.focus&&prev.focus()}catch(e){}res(v)};
+    const kd=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();done(false)}};
+    document.addEventListener('keydown',kd,true);
+    w.onclick=e=>{if(e.target==w)done(false)};
+    w.querySelectorAll('button').forEach(b=>b.onclick=()=>done(b.dataset.r=='1'));
+    document.body.appendChild(w);
+    w.querySelector(danger?'[data-r="0"]':'[data-r="1"]').focus();  // em ações destrutivas o foco começa em Cancelar
+  });
+}
+
+/* ═══ Fechar o app: confirmação + cadeado fechando ═══ */
+let quitting=false;
+function askQuit(){
+  if(document.getElementById('qd'))return true;
+  const w=document.createElement('div');w.id='qd';w.className='md';w.style.zIndex=10001;
+  w.innerHTML=`<div class="pn" role="alertdialog" aria-modal="true" aria-labelledby="qt" style="max-width:380px;text-align:center"><svg id="qlock" viewBox="0 0 80 96" fill="none" aria-hidden="true"><g class="sh-g"><path d="M20 44 L20 26 Q20 8 40 8 Q60 8 60 26 L60 44" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></g><g class="bd"><rect x="8" y="42" width="64" height="46" rx="10" fill="currentColor"/><circle cx="40" cy="62" r="8" fill="var(--sf)"/><rect x="36.5" y="62" width="7" height="11" rx="3.5" fill="var(--sf)"/></g></svg><h3 id="qt" style="font-size:17px;margin:4px 0 6px">Fechar o Cofre Contábil?</h3><p id="qm" style="color:var(--mu);margin:0 0 16px">Suas alterações já ficam salvas automaticamente.</p><div class="fl" id="qb" style="justify-content:center;margin:0"><button class="btn" id="qn">Continuar usando</button><button class="btn dg" id="qy">Fechar o app</button></div></div><div id="qct"></div><div id="qcb"></div><div id="qln"></div>`;
+  const close=()=>{document.removeEventListener('keydown',kd,true);w.remove()};
+  const kd=e=>{if(e.key=='Escape'&&!quitting){e.preventDefault();e.stopPropagation();close()}};
+  document.addEventListener('keydown',kd,true);
+  w.onclick=e=>{if(e.target==w&&!quitting)close()};
+  w.querySelector('#qn').onclick=close;
+  w.querySelector('#qy').onclick=async()=>{
+    if(quitting)return;quitting=true;
+    const fast=document.body.classList.contains('noanim'),sl=ms=>new Promise(r=>setTimeout(r,fast?Math.min(ms,60):ms)),q=sel=>w.querySelector(sel);
+    flushSave();
+    q('#qb').style.visibility='hidden';
+    q('#qt').textContent='Trancando…';q('#qm').textContent='Guardando tudo com segurança.';
+    w.classList.add('closing');                              // 1) o cadeado se tranca
+    await Promise.all([saveQ.catch(()=>{}),sl(1300)]);
+    q('#qt').textContent='Tudo guardado. Até logo!';q('#qm').textContent='';
+    await sl(600);
+    w.classList.add('qa');                                   // 2) tudo escurece
+    await sl(650);
+    w.classList.add('qb');                                   // 3) a tela fecha
+    await sl(850);
+    w.classList.add('qc');                                   // preto total
+    await sl(250);
+    try{const r=await post('/api/quit');
+      if(r&&r.mode=='browser')document.body.innerHTML='<div style="font:16px system-ui;text-align:center;margin-top:30vh;color:#888">Cofre Contábil encerrado.<br>Você já pode fechar esta aba.</div>'}catch(e){}
+  };
+  document.body.appendChild(w);w.querySelector('#qn').focus();
+  return true;
+}
+
+/* ═══ Conta contábil das classificações, conciliação e exportação ═══ */
+const HDEF={in:'Recebimento {classe} - {descricao}',out:'Pagamento {classe} - {descricao}'};
+const accOf=(f,c)=>(f.acc&&c&&f.acc[c])||{};
+const dmy=t=>String(t.d).padStart(2,'0')+'/'+String(t.m+1).padStart(2,'0')+'/'+t.y;
+// histórico automático: "Recebimento <classe> - <descrição>" para entradas e "Pagamento ..." para saídas
+// Histórico para o Domínio: sem as palavras "pagamento" e "recebimento"
+function histDom(t){return histOf(t).replace(/\b(pagamentos?|recebimentos?)\b/gi,' ').replace(/\s+/g,' ').replace(/^[\s\-–:|]+|[\s\-–:|]+$/g,'')}
+function histOf(t){
+  const f=fo(t.f),c=clsOf(t),vars={descricao:t.ds,classe:c||'',data:dmy(t),valor:brl(Math.abs(t.v)),conta:accOf(f,c).cod||'',empresa:f.name};
+  return HDEF[t.v>0?'in':'out'].replace(/\{(\w+)\}/g,(m,k)=>k in vars?vars[k]:m).replace(/(\s|\|)+/g,' ').trim();
+}
+// conciliado = classificado E com conta contábil
+function conc(t){if(t._ccv===CLSV)return t._cc;const f=fo(t.f),c=clsOf(t);let r;if(!c)r={s:'none'};else{const a=accOf(f,c);r=a.cod?{s:'ok',c,a}:{s:'part',c,a}}t._ccv=CLSV;t._cc=r;return r}
+function badge(t){const x=conc(t);
+  if(x.s=='ok')return`<span class="cc cc-ok" role="img" aria-label="Conciliado" title="${esc('Conciliado · '+x.c+' → conta '+x.a.cod)}">✔</span>`;
+  if(x.s=='part')return`<span class="cc cc-part" role="img" aria-label="Sem conta contábil" title="${esc('Classificado como “'+x.c+'”, mas sem conta contábil. Informe em Configurações.')}">◐</span>`;
+  return`<span class="cc cc-none" role="img" aria-label="Sem classificação" title="Sem classificação">○</span>`}
+function keepRt(){const e=document.getElementById('rt');if(e)S.rtv=e.value}
+function setBankCod(fId, bKey, cod){
+  const f=fo(fId);if(!f)return;
+  f.banks=f.banks||{};
+  f.banks[bKey]=f.banks[bKey]||{};
+  f.banks[bKey].cod=cod.trim();
+  if(f.banks[bKey].name){
+    f.banks[f.banks[bKey].name]=f.banks[f.banks[bKey].name]||{};
+    f.banks[f.banks[bKey].name].cod=cod.trim();
+  }
+  f.bank=f.bank||{};
+  if(!f.bank.cod)f.bank.cod=cod.trim();
+  saveSoon();
+}
+function addCustomBank(fId){
+  const name=prompt('Nome do banco (ex.: Banco do Brasil, Itaú, etc.):');
+  if(!name||!name.trim())return;
+  const f=fo(fId);if(!f)return;
+  f.banks=f.banks||{};
+  const n=name.trim();
+  f.banks[n]=f.banks[n]||{cod:''};
+  save();
+  render();
+}
+
+/* menu de classificações (Configurações): escolher, informar conta e apagar com ✕ */
+const curCls=f=>f.classes.includes(S.rcv)?S.rcv:f.classes[0];
+function cdHtml(f){
+  return`<div class="cd"><button type="button" class="cd-b" onclick="cdToggle(event)" aria-haspopup="listbox"><span id="cdl">${esc(curCls(f))}</span><span>▾</span></button>
+  <div class="cd-m" id="cdm" role="listbox">${f.classes.map((c,i)=>{const a=accOf(f,c);return`<div class="cd-i" role="option" onclick="cdPick(${i})"><span class="cd-n">${esc(c)}</span><span class="wn" title="Sem conta contábil" style="visibility:${a.cod?'hidden':'visible'}">!</span><input class="cd-a" value="${esc(a.cod||'')}" placeholder="conta" title="Conta contábil" aria-label="Conta contábil de ${esc(c)}" onclick="event.stopPropagation()" oninput="cdAcc(${i},this)">${c==DCLS?'<span class="xb" style="visibility:hidden">✕</span>':`<button type="button" class="xb" title="Apagar classificação" aria-label="Apagar ${esc(c)}" onclick="event.stopPropagation();delCls(${i})">✕</button>`}</div>`}).join('')}</div></div>`}
+function cdToggle(e){e.stopPropagation();document.getElementById('cdm').classList.toggle('open')}
+function cdPick(i){const f=fo(S.f);S.rcv=f.classes[i];document.getElementById('cdl').textContent=S.rcv;document.getElementById('cdm').classList.remove('open')}
+function cdAcc(i,el){const f=fo(S.f),c=f.classes[i],v=el.value.trim();f.acc=f.acc||{};(f.acc[c]=f.acc[c]||{}).cod=v;el.parentNode.querySelector('.wn').style.visibility=v?'hidden':'visible';saveSoon()}
+document.addEventListener('click',e=>{const m=document.getElementById('cdm');if(m&&m.classList.contains('open')&&!e.target.closest('.cd')){m.classList.remove('open');flushSave()}});
+
+async function delCls(i){
+  const f=fo(S.f),c=f&&f.classes[i];if(!c||c==DCLS)return;
+  const nt=tx.filter(t=>t.f==f.id&&clsOf(t)==c).length,nr=f.rules.filter(r=>r.c==c).length;
+  if(!await ask({title:'Apagar classificação?',text:`Você vai apagar <b>${esc(c)}</b> de ${esc(f.name)}.<br><span style="font-size:13px">${nr} trecho(s) que usam essa classificação serão apagados e ${nt} lançamento(s) deixam de ter essa classificação.</span>`,ok:'Apagar',danger:true}))return;
+  f.classes=f.classes.filter(x=>x!=c);f.rules=f.rules.filter(r=>r.c!=c);
+  f.ov=f.ov||{};Object.keys(f.ov).forEach(k=>{if(f.ov[k]==c)delete f.ov[k]});
+  if(f.acc)delete f.acc[c];if(S.cat==c)S.cat='all';if(S.rcv==c)S.rcv=null;
+  keepRt();save();render();toast('Classificação apagada.')}
+async function delRule(id,i){
+  const f=fo(id),r=f.rules[i];if(!r)return;
+  const n=tx.filter(t=>t.f==id&&ovk(t)===null&&clsOf(t)==r.c&&t.ds.toLowerCase().includes(r.t.toLowerCase())).length;
+  if(!await ask({title:'Remover trecho?',text:`Remover o trecho <b>“${esc(r.t)}”</b> (${esc(r.c)})?<br><span style="font-size:13px">${n} lançamento(s) deixam de ser classificados por ele.</span>`,ok:'Remover',danger:true}))return;
+  const k=f.rules.indexOf(r);if(k>=0)f.rules.splice(k,1);keepRt();save();render()}
+
+/* "Exportar para o Domínio": CSV simples (data, conta débito, conta crédito, valor, histórico) */
+async function exportDominio(){
+  const rows=window._dm||[];if(rows.length<2)return toast('Nada para exportar.');
+  const miss=rows.slice(1).filter(r=>!r[1]||!r[2]).length;
+  const r=await post('/api/export',{rows,name:'dominio',format:'csv'});
+  toast(r.error||('Arquivo salvo em '+r.path+(miss?` · ${miss} lançamento(s) com conta em branco`:'')))}
+
+// ---- Fonte dos lançamentos: OFX (padrão) ou PDF. Extrações ficam em cache (extracoes.json); o app confere arquivos novos em segundo plano.
+function srcSw(){return`<div class="srcsw ${SRCBUSY?'busy':''}" title="De onde ler os lançamentos">${BG.busy?`<span class="bgchip" title="Conferindo e lendo extratos novos em segundo plano">Lendo extratos… <b>${BG.left}</b></span>`:''}<span>Ler de</span><div class="seg"><button class="${SRC=='ofx'?'on':''}" onclick="setSrc('ofx')">OFX</button><button class="${SRC=='pdf'?'on':''}" onclick="setSrc('pdf')">PDF</button></div></div>`}
+async function setSrc(v){
+  if(SRCBUSY||v===SRC)return;
+  SRCBUSY=true;
+  try{
+    const r=await post('/api/source',{source:v});
+    if(r.error)toast(r.error);
+    else{await load();toast(sfiles.length+' extrato(s) '+v.toUpperCase()+' · '+tx.length+' lançamento(s)'+(BG.busy?' — ainda lendo '+BG.left+' arquivo(s) em segundo plano':''))}
+  }catch(e){toast('Não consegui trocar a fonte dos lançamentos.')}
+  finally{SRCBUSY=false;render()}
+}
+function mainHtml(){
+  CLSV++;
+  const gear=`<button class="btn gb" onclick="S.gear=true;render()" title="Configurações do app" aria-label="Configurações do app">⚙</button>`;
+  const mb=`<button class="btn" id="mb" onclick="toggleSb()">Pastas</button>`,mbd=S.sc?`<button class="btn" id="mbd" onclick="toggleSide()" title="Mostrar menu" aria-label="Mostrar menu">»</button>`:'',hm=S.hist?histHtml():'';
+  if(!folders.length)return`<div class="top">${mbd}${mb}<span style="flex:1"></span>${srcSw()}</div><div style="min-height:70vh;display:flex;align-items:center;justify-content:center"><div class="pn" style="max-width:460px;width:100%;text-align:center;margin:0"><h3 style="font-size:18px">Nenhuma pasta carregada</h3><p style="color:var(--mu)">Aponte a pasta onde ficam suas empresas (Empresa / Ano / Mês).</p><button class="btn p" onclick="pick()">Apontar pasta do sistema</button></div></div>`;
+  const isDark=(document.documentElement.dataset.theme||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
+  const modal=S.gear?`<div class="md" onclick="if(event.target==this){S.gear=false;render()}"><div class="pn" style="max-width:440px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><h3 style="margin:0;font-size:16px">Configurações do app</h3><button class="btn" style="padding:2px 8px;font-size:12px;line-height:1.2" onclick="S.gear=false;render()">✕</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)"><div><div style="font-weight:600;font-size:13.5px">Música / Som do computador</div><div style="color:var(--mu);font-size:12px">Ondas sonoras reagem ao som do sistema</div></div><label class="sw"><input type="checkbox" ${userAudio?'checked':''} onchange="setAudioCfg(this.checked)"><span class="sw-t"><span class="sw-i sw-on">✓</span><span class="sw-i sw-off">✕</span><span class="sw-k"></span></span></label></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)"><div><div style="font-weight:600;font-size:13.5px">Animações da interface</div><div style="color:var(--mu);font-size:12px">Fundo animado e efeitos visuais</div></div><label class="sw"><input type="checkbox" ${!S.na?'checked':''} onchange="setAnim(!this.checked)"><span class="sw-t"><span class="sw-i sw-on">✓</span><span class="sw-i sw-off">✕</span><span class="sw-k"></span></span></label></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0"><div><div style="font-weight:600;font-size:13.5px">Tema visual</div><div style="color:var(--mu);font-size:12px">Alternar modo claro ou escuro</div></div><button class="btn" onclick="toggleTheme()" style="min-width:115px">${isDark?'Modo escuro 🌙':'Modo claro ☀️'}</button></div><div class="fl" style="margin-top:14px;justify-content:flex-end"><button class="btn p" onclick="S.gear=false;render()">Concluir</button></div></div></div>`:'';
+  const curCompAnim=compAnim;compAnim='';
+  const curTabAnim=tabAnim;tabAnim='';
+  if(!S.f)return`<div class="${curCompAnim}"><div class="top">${mbd}${mb}<span style="flex:1"></span>${srcSw()}</div><div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;color:var(--mu);font-weight:500;font-size:clamp(30px,5vw,48px)">Selecione uma empresa</h2>${gear}</div><div id="hero-wv" style="width:min(440px,88vw);height:40px;position:relative"><canvas id="hero-wave" style="display:block;width:100%;height:100%"></canvas></div></div>${modal}${hm}</div>`;
+  const T=[['resumo','Resumo'],['lanc','Lançamentos'],['rel','Relatórios'],['docs','Documentos'],['conf','Configurações'],['expl','Explorador']];
+  return`<div class="${curCompAnim}"><div class="top">${mbd}${mb}<div style="flex:1 1 200px"><div class="eb">${(T.find(x=>x[0]==S.tab)||[])[1]}</div><h2>${esc(title())}</h2></div>${gear}${srcSw()}</div>
+  <div class="tabs"><div id="tab-indicator" class="tab-indicator" style="${tabIndicatorState?`transform:translate3d(${tabIndicatorState.left}px,0,0);width:${tabIndicatorState.width}px`:''}"></div>${T.map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="setTab('${k}',this)">${l}</button>`).join('')}</div>
+  <div class="${curTabAnim}">${({resumo,lanc,rel:relat,docs,conf,expl})[S.tab]()}</div>${modal}${hm}</div>`;
+}
+function render(){if(S.f&&fo(S.f)&&!vis(fo(S.f))){S.f=S.y=S.m=null;S.ep=[]}document.body.classList.toggle('hasf',!!S.f);sidebar();document.getElementById('mn').innerHTML=mainHtml();updateTabIndicator();syncAudio()}
+
+const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b||{})}).then(r=>r.json());
+async function pick(){
+  let r=await post('/api/browse'),p=r.path;
+  if(r.error)toast(r.error);
+  if(!p&&!r.error)return;
+  if(!p)p=prompt('Cole o caminho da pasta raiz (ex.: C:\\Financeiro):');
+  if(!p)return;
+  r=await post('/api/root',{path:p});
+  if(r.error)return toast(r.error);
+  S.f=S.y=S.m=null;S.ep=[];await load();toast('Pasta conectada.');
+}
+// Os lançamentos chegam compactos: [índice do arquivo, ano, mês, dia, descrição, valor, categoria, id, tem-lk].
+// Aqui voltam a ser objetos completos (empresa, nome, caminho, banco e conta vêm do arquivo de origem).
+function expandTx(d){const F=d.files,C=d.cats;return d.rows.map(r=>{const x=F[r[0]];
+  return{f:x.f,y:r[1],m:r[2],d:r[3],ds:r[4],v:r[5],c:C[r[6]],file:x.nm,path:x.path,id:r[7],
+    lk:r[8]?x.nm+'|'+r[1]+'|'+r[2]+'|'+r[3]+'|'+r[4]+'|'+r[5]:'',bank:x.bank,acct:x.acct}})}
+async function load(){
+  const cv0=cv;
+  const d=await(await fetch('/api/data')).json();
+  if(pend>0||cv!==cv0||saveSoon.t){  // há alterações locais ainda não confirmadas: elas valem mais que o servidor
+    const loc=Object.fromEntries(folders.map(f=>[f.id,f]));
+    d.folders.forEach(f=>{const l=loc[f.id];if(l)CFGK.forEach(k=>{if(k in l)f[k]=l[k]})});
+  }
+  CLSV++;folders=d.folders;files=d.files;tx=d.rows?expandTx(d):d.tx;root=d.root;sig=d.sig;SRC=d.source||'ofx';BG=d.bg||BG;sfiles=files.filter(x=>x.stm);
+  if(S.f&&!fo(S.f)){S.f=S.y=S.m=null;S.ep=[]}
+  render();
+}
+
+function hideSplash(){
+  // 1. Anima o cadeado abrindo
+  const lockSvg=document.getElementById('lock-svg');
+  if(lockSvg)lockSvg.classList.add('animate');
+  // 2. Após a animação do cadeado (1.1s), faz fade-in do app e fade-out do splash
+  setTimeout(()=>{
+    const wrap=document.getElementById('app-wrap');
+    if(wrap)wrap.classList.add('visible');
+    setTimeout(()=>{
+      const splash=document.getElementById('splash');
+      if(splash)splash.classList.add('hidden');
+    },350);
+  },1050);
+}
+
+(function poll(){
+  setTimeout(async()=>{try{
+    if(!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+      const was=BG.busy,r=await(await fetch('/api/sig')).json();if(r.bg)BG=r.bg;
+      if(r.sig!==sig)load();
+      else if(was!==BG.busy)render();
+      else document.querySelectorAll('.bgchip b').forEach(e=>e.textContent=BG.left)}
+  }catch(e){}poll()},BG.busy?1500:4000)})();
+
+// Carrega os dados e, quando pronto, dispara a animação de abertura
+const EXT=/[?&]w=1/.test(location.search);
+if(EXT){
+  document.documentElement.classList.add('ext');
+  const tv=document.createElement('div');tv.id='tv';tv.innerHTML='<i class="tvt"></i><i class="tvb"></i><i class="tvl"></i>';document.body.appendChild(tv);
+  // chamado pelo Python quando a janela é mostrada (a tela "liga")
+  window.tvOn=()=>{if(document.body.classList.contains('noanim')){tv.remove();return}tv.classList.add('go');setTimeout(()=>tv.remove(),1500)};
+  // segurança: aberto fora do app (sem pywebview), liga sozinho
+  setTimeout(()=>{if(!window.pywebview&&document.getElementById('tv')&&!tv.classList.contains('go'))window.tvOn()},4000);
+  load().catch(()=>{}).then(()=>{window.__ready=true});
+}else load().then(hideSplash);
+</script>
+</body>
+</html>

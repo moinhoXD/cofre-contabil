@@ -1,0 +1,1026 @@
+{
+ "root": "C:\\Users\\Usuario\\Desktop\\Pedro\\Arquivos empresas",
+ "folders": {
+  "CLINICA KOBAYASHI": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "paula",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pix receb",
+     "c": "Clientes"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone",
+    "Clientes"
+   ],
+   "ov": {
+    "f9ca9f8a7c61": "Distribuição de lucro"
+   },
+   "acc": {
+    "Distribuição de lucro": {
+     "cod": "266"
+    },
+    "Clientes": {
+     "cod": "10000"
+    }
+   },
+   "bank": {
+    "cod": "5"
+   },
+   "banks": {
+    "Sicoob": {
+     "cod": "561"
+    },
+    "Banco desconhecido": {
+     "name": "Sicoob",
+     "cod": "561"
+    }
+   },
+   "file_banks": {}
+  },
+  "PEDRO HENRIQUE AMORIM": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "RAPA ENTULHO E MAT. DE CONST. LTDA ME": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "A.F. SANCHES": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "AKI MATERIAIS PARA CONTRUÇÃO LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "AMANDA BONFIM SABATINE MANZANO": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "ARTE IMPRESSA COMUNIC & IMAGEM LTDA - ME": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "BALMANT TREINAMENTOS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "BRITA EMPREENDIMENTOS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "BULLZA MARKETPLACE": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {
+    "Mercado Pago": {
+     "cod": ""
+    }
+   },
+   "file_banks": {
+    "BULLZA MARKETPLACE/Extratos/2026/07-2026-1.ofx": "Mercado Pago",
+    "BULLZA MARKETPLACE/Extratos/2026/07-2026.ofx": "Mercado Pago"
+   }
+  },
+  "CARVALHO REPORTAGENS FOTOGRAFICAS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "CHURRASQUEIRA PRE MOLDADAS VILLA GRILL LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "CLAUDIO FERNANDO NISHI CINTRA LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "CLINIC BY THAIANI NISHI": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "DENIZE RAMPAZZO ZAMAI ME": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "G&G LIMPEZA PROFISSIONAL": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "créd.",
+     "c": "clientes"
+    },
+    {
+     "t": "tarifa",
+     "c": "tarifa"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone",
+    "clientes",
+    "tarifa"
+   ],
+   "ov": {},
+   "acc": {
+    "clientes": {
+     "cod": "10000"
+    },
+    "tarifa": {
+     "cod": "350"
+    }
+   },
+   "bank": {
+    "cod": "8"
+   },
+   "banks": {
+    "Banco do Brasil": {
+     "cod": "8"
+    },
+    "Sicoob": {
+     "cod": "561"
+    }
+   },
+   "file_banks": {}
+  },
+  "GV KOBAYASHI": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "JOSE EDUARDO AGUAS EIRELI": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "LL REPRESENTAÇÃO": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "MARTIN TECH": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "MCCS SERVICOS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "MMO EMPREENDIMENTOS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "MUNDIAL ALBUNS DE FORMATURA LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "MUZZI SERVICOS MEDICOS": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "OXYGEN": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "RK TONIELLO": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "SANTANA & BEHLAU LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "TRANS VADA LTDA": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "VICENTIM & DADAMO": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  },
+  "WT REPRESENTACOES": {
+   "partner": "Sócio",
+   "rules": [
+    {
+     "t": "distribuição de lucro",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pró-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "pro-labore",
+     "c": "Distribuição de lucro"
+    },
+    {
+     "t": "retirada",
+     "c": "Distribuição de lucro"
+    }
+   ],
+   "classes": [
+    "Distribuição de lucro",
+    "Fornecedores",
+    "Água",
+    "Energia",
+    "Telefone"
+   ],
+   "ov": {},
+   "acc": {},
+   "bank": {},
+   "banks": {},
+   "file_banks": {}
+  }
+ },
+ "pdfs": [],
+ "source": "pdf"
+}

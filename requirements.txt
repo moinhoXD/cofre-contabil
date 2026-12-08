@@ -1,0 +1,5 @@
+pywebview>=6.0
+soundcard>=0.4.4
+numpy
+pyinstaller>=6.15
+pymupdf>=1.24
